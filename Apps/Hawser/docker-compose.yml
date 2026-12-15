@@ -102,6 +102,10 @@ x-casaos:
   tagline:
     en_US: |
       Hawser is the remote Docker agent for Dockhand: manage this Docker host from your Dockhand server.
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/screenshot-1.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/screenshot-2.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/screenshot-3.png
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/icon.png
   tips:
     before_install:

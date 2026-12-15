@@ -126,6 +126,11 @@ x-casaos:
   tagline:
     en_US: |
       Hermes Agent is a self-hosted AI agent that remembers, learns skills and works for you through a web app and your chat apps.
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/screenshot-1.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/screenshot-2.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/screenshot-3.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/screenshot-4.png
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png
   tips:
     before_install:

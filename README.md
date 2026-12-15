@@ -1,9 +1,9 @@
 
 ![CasaOS HomeAutomation AppStore](./banner.png)
 
-# CasaOS HomeAutomation AppStore
+# ZimaOS / CasaOS HomeAutomation AppStore
 
-A CasaOS custom Appstore containing some additional images needed to make your home smart.
+A ZimaOS / CasaOS custom Appstore containing some additional images needed to make your home smart.
 
 
 ## Supporting/Sponsoring this project
@@ -27,18 +27,14 @@ You like the project and you want to support me?
 
 ## 🔥 Introduction
 
-The **HomeAutomation AppStore** is a custom appstore built to work for [CasaOS](https://github.com/IceWhaleTech/CasaOS) and [ZimaOS](https://github.com/IceWhaleTech/ZimaOS).
+The **HomeAutomation AppStore** is a custom appstore built to work for [ZimaOS](https://github.com/IceWhaleTech/ZimaOS) and [CasaOS](https://github.com/IceWhaleTech/CasaOS).
 
-This custom appstore for CasaOS contains some additional configurations of docker images.
+This custom appstore contains some additional configurations of docker images.
+
+> **NOTE: CasaOS is superseded by ZimaOS.** Both are supported by this appstore, but for a new setup use ZimaOS.
 
 
-### 💎 CasaOS HomeAutomation Appstore URL
-
-For **CasaOS**:
-
-```bash
-https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/latest.zip
-```
+### 💎 HomeAutomation Appstore URL
 
 For **ZimaOS** (v2 store format):
 
@@ -46,16 +42,46 @@ For **ZimaOS** (v2 store format):
 https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json
 ```
 
+For **CasaOS**:
+
+```bash
+https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/latest.zip
+```
+
 
 ## ✅ Installation
 
-- Go to your CasaOS dashboard.
+### ZimaOS
 
-  ![Step 1](./tip-1.jpg)
+- Open the `App Store` on your ZimaOS dashboard.
 
-- Open the appstore and click `Add Source` button  located on the right just above the apps list.
+  ![Step 1](./tip-zimaos-1.png)
 
-  ![Step 2](./tip-2.jpg)
+- Click the gear next to `Community store` in the sidebar, then the `+` button on the right.
+
+  ![Step 2](./tip-zimaos-2.png)
+
+- Paste the appstore link
+  ```
+  https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json
+  ```
+  and then click `Add` to submit.
+
+  ![Step 3](./tip-zimaos-3.png)
+
+- The apps show up under `HomeAutomation AppStore` in the sidebar. Done!
+
+### CasaOS
+
+> CasaOS is superseded by ZimaOS. The steps below are for existing CasaOS installations.
+
+- Open the `App Store` on your CasaOS dashboard.
+
+  ![Step 1](./tip-casaos-1.jpg)
+
+- Click the apps count button (e.g. `238 APPS`) located on the right just above the apps list, then `Add Source`.
+
+  ![Step 2](./tip-casaos-2.jpg)
 
 - Paste the appstore link
   ```
@@ -63,7 +89,7 @@ https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/st
   ```
   and then click `Add` to submit.
 
-  ![Step 3](./tip-3.jpg)
+  ![Step 3](./tip-casaos-3.jpg)
 
 - Wait for the installation to finish. Done!
 
@@ -107,5 +133,5 @@ https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/st
 Run the following command:
 
 ```bash
-curl -fsSL https://get.casaos.io/update/v0.4.4 | sudo bash
+curl -fsSL https://get.casaos.io/update | sudo bash
 ```

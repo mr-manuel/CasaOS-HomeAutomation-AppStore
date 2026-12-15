@@ -90,6 +90,10 @@ x-casaos:
       (`/api/v1`), e-commerce webhooks, or the bundled MCP server.
 
       Open it at `http://<your-server>:8473`.
+  screenshot_link:
+    - https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@master/Apps/Mavri/screenshot-1.png
+    - https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@master/Apps/Mavri/screenshot-2.png
+    - https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@master/Apps/Mavri/screenshot-3.png
   tips:
     before_install:
       en_US: |

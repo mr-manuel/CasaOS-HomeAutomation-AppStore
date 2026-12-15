@@ -86,6 +86,8 @@ x-casaos:
   tagline:
     en_US: |
       MagicMirror² is an open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant.
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/MagicMirror/screenshot-1.png
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/MagicMirror/icon.png
   tips:
     before_install:

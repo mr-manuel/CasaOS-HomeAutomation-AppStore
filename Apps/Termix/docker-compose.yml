@@ -76,6 +76,10 @@ x-casaos:
   tagline:
     en_US: |
       Termix is an open-source, self-hosted server management platform: a self-hosted alternative to Termius for SSH, remote desktop and server monitoring in one web interface.
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/screenshot-1.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/screenshot-2.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/screenshot-3.png
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png
   tips:
     before_install:
