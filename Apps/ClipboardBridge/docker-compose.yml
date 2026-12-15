@@ -1,0 +1,106 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: clipboard-bridge
+services:
+  clipboard-bridge:
+    container_name: clipboard-bridge
+    image: ghcr.io/mattboxx/clipboard-bridge-server:1.0.11
+    environment:
+      CLIPBOARD_PORT: "5088"
+      CLIPBOARD_DATA_DIR: /data
+      CLIPBOARD_MAX_HISTORY: "200"
+      CLIPBOARD_MAX_UPLOAD_MB: "64"
+      CLIPBOARD_TOKEN: ""
+      CLIPBOARD_PASSWORD: ""
+      CLIPBOARD_ACCOUNTS: ""
+      CLIPBOARD_ACCOUNTS_FILE: ""
+      CLIPBOARD_SESSION_DAYS: "3650"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5088/health', timeout=3).read()"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/icon.png
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 5088
+        published: "5088"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/clipboard-bridge/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: CLIPBOARD_TOKEN
+          description:
+            en_us: Optional API token. Empty leaves the shared API open.
+        - container: CLIPBOARD_PASSWORD
+          description:
+            en_us: Optional web password. It does not protect the API on its own.
+        - container: CLIPBOARD_ACCOUNTS
+          description:
+            en_us: Optional isolated accounts, comma-separated user:password pairs.
+        - container: CLIPBOARD_ACCOUNTS_FILE
+          description:
+            en_us: Optional account file inside the container, e.g. /data/accounts.txt.
+        - container: CLIPBOARD_MAX_HISTORY
+          description:
+            en_us: Retained entries per clipboard space.
+        - container: CLIPBOARD_MAX_UPLOAD_MB
+          description:
+            en_us: Maximum upload request size in MB.
+        - container: CLIPBOARD_SESSION_DAYS
+          description:
+            en_us: Remembered web login duration, from 1 to 3650 days.
+      ports:
+        - container: "5088"
+          description:
+            en_us: Web interface and clipboard API
+      volumes:
+        - container: /data
+          description:
+            en_us: Contains clipboard history, files and the session key.
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: mr-manuel
+  category: Home Automation
+  description:
+    en_us: |
+      Visit [Clipboard Bridge](https://mattboxx.github.io/Clipboard-Bridge/) for more details. Check the [documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md) for further settings.
+
+      Share text, photos and files between Windows, Android and Apple Shortcuts over a trusted LAN or private VPN. Includes a browser interface, persistent history, grouped files and optional isolated accounts.
+  developer: Mattboxx
+  icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/icon.png
+  index: /
+  main: clipboard-bridge
+  port_map: "5088"
+  project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/screenshot-1.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/screenshot-2.png
+  store_app_id: clipboard-bridge
+  tagline:
+    en_us: |
+      Share your clipboard, photos and files across your home devices.
+  thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/icon.png
+  tips:
+    before_install:
+      en_us: |
+        Clipboard Bridge will be reachable at port `5088`.
+
+        Authentication is disabled by default: with empty settings the shared clipboard is open to everyone who can reach the port. The web password and the API token are separate protections. HTTP is not encrypted, so use it only on a trusted LAN or private VPN and do not expose port `5088` to the internet.
+
+        [Website](https://mattboxx.github.io/Clipboard-Bridge/) &bull; [Documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md)
+  title:
+    en_us: Clipboard Bridge
