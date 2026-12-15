@@ -1,0 +1,180 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: influxdb-v3
+services:
+  # One-shot helper that prepares /DATA/AppData/influxdb-v3 on first start:
+  #   - creates the folders and hands them to the influxdb3 user (UID 1500)
+  #     that both InfluxDB 3 and Explorer run as
+  #   - generates an admin token in config/admin-token.json, which the server
+  #     imports on its first start
+  #   - writes explorer/config/config.json, so Explorer is already connected
+  #     to the database with that token
+  # Existing files are never overwritten.
+  #
+  # Shell values only use the $$(...) form: CasaOS/ZimaOS interpolate the
+  # compose file twice, which empties plain $$VAR references but leaves
+  # $$(...) alone.
+  influxdb-v3-init:
+    container_name: influxdb-v3-init
+    image: influxdb:3-core
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 077
+        cd /appdata
+        mkdir -p config data/data data/plugins explorer/db explorer/config
+        if [ ! -s config/admin-token.json ]; then
+          echo "Generating admin token in config/admin-token.json"
+          printf 'apiv3_%s' "$$(head -c 48 /dev/urandom | od -An -tx1 | tr -d ' \n')" > config/.new-token
+          printf '{\n  "token": "%s",\n  "name": "_admin",\n  "description": "Admin token created on first start"\n}\n' \
+            "$$(cat config/.new-token)" > config/admin-token.json
+          rm -f config/.new-token
+        fi
+        if [ ! -s explorer/config/config.json ]; then
+          echo "Connecting Explorer to the database in explorer/config/config.json"
+          printf '{\n  "DEFAULT_INFLUX_SERVER": "http://influxdb-v3:8181",\n  "DEFAULT_API_TOKEN": "%s",\n  "DEFAULT_SERVER_NAME": "InfluxDB 3 Core"\n}\n' \
+            "$$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' config/admin-token.json)" > explorer/config/config.json
+        fi
+        chown 1500:1500 config config/admin-token.json data data/data data/plugins explorer explorer/db explorer/config explorer/config/config.json
+        chmod 600 config/admin-token.json explorer/config/config.json
+    network_mode: none
+    restart: on-failure
+    user: "0:0"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3
+        target: /appdata
+    x-casaos:
+      volumes:
+        - container: /appdata
+          description:
+            en_US: Contains the admin token, the database files and the Explorer settings.
+
+  influxdb-v3:
+    container_name: influxdb-v3
+    image: influxdb:3-core
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+      - --plugin-dir=/var/lib/influxdb3/plugins
+      - --admin-token-file=/etc/influxdb3/admin-token.json
+      - --disable-authz=health,ping
+    depends_on:
+      influxdb-v3-init:
+        condition: service_completed_successfully
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/icon.png
+    ports:
+      - target: 8181
+        published: "8181"
+        protocol: tcp
+    restart: unless-stopped
+    healthcheck:
+      test: curl --fail -s http://localhost:8181/health || exit 1
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/config
+        target: /etc/influxdb3
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/data
+        target: /var/lib/influxdb3
+    x-casaos:
+      ports:
+        - container: "8181"
+          description:
+            en_US: InfluxDB 3 HTTP API (write and query)
+      volumes:
+        - container: /etc/influxdb3
+          description:
+            en_US: Contains admin-token.json with the admin token.
+        - container: /var/lib/influxdb3
+          description:
+            en_US: Contains all database files and Python plugins.
+
+  influxdb-v3-explorer:
+    container_name: influxdb-v3-explorer
+    image: influxdata/influxdb3-ui:latest
+    command: ["--mode=admin"]
+    depends_on:
+      influxdb-v3-init:
+        condition: service_completed_successfully
+      influxdb-v3:
+        condition: service_started
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/icon.png
+    ports:
+      - target: 8080
+        published: "8094"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/explorer/db
+        target: /db
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/explorer/config
+        target: /app-root/config
+        read_only: true
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_US: InfluxDB 3 Explorer web interface
+      volumes:
+        - container: /db
+          description:
+            en_US: Contains the Explorer settings and saved connections.
+        - container: /app-root/config
+          description:
+            en_US: Contains config.json, which connects Explorer to the database.
+x-casaos:
+  id: io.github.mr-manuel.influxdb-v3
+  architectures:
+    - amd64
+    - arm64
+  author: mr-manuel
+  category: Developer
+  description:
+    en_US: |
+      Visit [Influx Data](https://www.influxdata.com/products/influxdb/) for more details. Check the [documentation](https://docs.influxdata.com/influxdb3/core/) for further settings.
+
+      InfluxDB 3 Core is the open source edition of InfluxDB 3, optimized for recent data. It comes with InfluxDB 3 Explorer, a web interface to write and query data and to manage databases and tokens.
+
+      🚨 Note: This app will always stay on the latest version of 3.x. InfluxDB 3 uses a new storage engine and new APIs. Data from InfluxDB v1 and v2 is not migrated automatically.
+  developer: Influx Data
+  icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/icon.png
+  index: /
+  main: influxdb-v3-explorer
+  port_map: "8094"
+  project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
+  screenshot_link:
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/screenshot-1.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/screenshot-2.png
+    - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/screenshot-3.png
+  store_app_id: influxdb-v3
+  tagline:
+    en_US: |
+      Manage all types of time series data in a single, purpose-built database.
+  thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v3/icon.png
+  tips:
+    before_install:
+      en_US: |
+        InfluxDB 3 Explorer will be reachable at port `8094` and is already connected to the database. The database API (for Telegraf, Home Assistant, Grafana and other clients) will be reachable at port `8181`.
+
+        An admin token is generated on first start: it is the value of `token` in `/DATA/AppData/influxdb-v3/config/admin-token.json`. Use it for clients, or create tokens with fewer rights in Explorer.
+
+        On x86 systems, InfluxDB 3 needs a CPU with the AVX2 and BMI2 instructions (x86-64-v3): Intel Core from the 4th generation (Haswell, 2013) or AMD from Excavator and Ryzen. Many older Celeron, Pentium and Atom CPUs lack them. In a virtual machine, set the CPU type to `host`. Without them, the database stops with exit code 132 (illegal instruction).
+
+        Explorer has full admin access to the database without asking for a password. Use it only on a trusted LAN or VPN and do not expose port `8094` to the internet.
+
+        [Website](https://www.influxdata.com/products/influxdb/) &bull; [Documentation](https://docs.influxdata.com/influxdb3/core/)
+  title:
+    en_US: InfluxDB v3
+  version: "3.12.3"
