@@ -1,0 +1,133 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: hermes-agent
+services:
+  # One-shot helper that prepares /opt/data on first start, because the
+  # Webapp has to be enabled in config.yaml and needs a sign-in provider
+  # before it listens on the LAN:
+  #   - seeds config.yaml from the image's example and enables the Webapp
+  #     on 0.0.0.0:9120 (only if no top-level "webapp:" key exists)
+  #   - adds a username/password sign-in (user "admin", random password)
+  #     to .env (only if none is configured yet)
+  # Existing settings are never overwritten. The gateway's own startup hook
+  # hands both files to the unprivileged hermes user afterwards.
+  hermes-agent-init:
+    container_name: hermes-agent-init
+    image: nousresearch/hermes-agent:v1.0.4
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 077
+        cd /opt/data
+        if [ ! -f config.yaml ]; then
+          if [ -f /opt/hermes/cli-config.yaml.example ]; then
+            cp /opt/hermes/cli-config.yaml.example config.yaml
+          else
+            : > config.yaml
+          fi
+        fi
+        if ! grep -q '^webapp:' config.yaml; then
+          echo "Enabling the Webapp on 0.0.0.0:9120 in config.yaml"
+          printf '\nwebapp:\n  enabled: true\n  host: 0.0.0.0\n  port: 9120\n' >> config.yaml
+        fi
+        if [ ! -f .env ] && [ -f /opt/hermes/.env.example ]; then
+          cp /opt/hermes/.env.example .env
+        fi
+        touch .env
+        if ! grep -q '^HERMES_DASHBOARD_BASIC_AUTH_USERNAME=..*' .env; then
+          echo "Generating Webapp sign-in (user admin) in .env"
+          pw="$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          secret="$$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          printf '\nHERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin\nHERMES_DASHBOARD_BASIC_AUTH_PASSWORD=%s\nHERMES_DASHBOARD_BASIC_AUTH_SECRET=%s\n' "$$pw" "$$secret" >> .env
+        fi
+    network_mode: none
+    restart: on-failure
+    user: "0:0"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hermes-agent/data
+        target: /opt/data
+    x-casaos:
+      volumes:
+        - container: /opt/data
+          description:
+            en_us: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
+
+  hermes-agent:
+    container_name: hermes-agent
+    image: nousresearch/hermes-agent:v1.0.4
+    command: ["gateway", "run"]
+    depends_on:
+      hermes-agent-init:
+        condition: service_completed_successfully
+    environment:
+      HERMES_UID: "10000"
+      HERMES_GID: "10000"
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 9120
+        published: "9120"
+        protocol: tcp
+    restart: unless-stopped
+    # Browser tools (Playwright) need shared memory.
+    shm_size: 1gb
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hermes-agent/data
+        target: /opt/data
+    x-casaos:
+      envs:
+        - container: HERMES_UID
+          description:
+            en_us: User ID the agent runs as and that owns the data folder.
+        - container: HERMES_GID
+          description:
+            en_us: Group ID the agent runs as and that owns the data folder.
+      ports:
+        - container: "9120"
+          description:
+            en_us: Webapp
+      volumes:
+        - container: /opt/data
+          description:
+            en_us: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: mr-manuel
+  category: Home Automation
+  description:
+    en_us: |
+      Visit [Hermes Agent](https://github.com/NousResearch/hermes-agent) for more details. Check the [documentation](https://hermesagent.com/docs/user-guide/docker) for further settings.
+
+      A self-hosted AI agent by Nous Research with persistent memory, skills, scheduled tasks and messaging gateways (Telegram, Discord, Slack, WhatsApp and more). It works with many LLM providers, including local models.
+  developer: Nous Research
+  icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png
+  index: /
+  main: hermes-agent
+  port_map: "9120"
+  project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
+  store_app_id: hermes-agent
+  tagline:
+    en_us: |
+      Hermes Agent is a self-hosted AI agent that remembers, learns skills and works for you through a web app and your chat apps.
+  thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png
+  tips:
+    before_install:
+      en_us: |
+        The Hermes Webapp will be reachable at port `9120`.
+
+        Sign in with the user `admin`. The password is generated on first start: it is the value of `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` in `/DATA/AppData/hermes-agent/data/.env`.
+
+        Before the agent can answer, add an LLM provider: put its API key in that `.env` file, or run `hermes setup` in the app's terminal, then restart the app.
+
+        The agent can run commands and holds your API keys. Use it only on a trusted LAN or VPN and do not expose port `9120` to the internet.
+
+        [Website](https://github.com/NousResearch/hermes-agent) &bull; [Documentation](https://hermesagent.com/docs/user-guide/docker)
+  title:
+    en_us: Hermes Agent

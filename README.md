@@ -78,6 +78,7 @@ https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/la
 | 10 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v3/icon.png" width="32"/><br>[Traefik v3](https://traefik.io) | 3.0 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
 | 11 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/MagicMirror/icon.png" width="32"/><br>[MagicMirror²](https://magicmirror.builders) | 2.38.0 | An open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant. |
 | 12 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png" width="32"/><br>[Termix](https://github.com/Termix-SSH/Termix) | 26.12.1 | A self-hosted server management platform with SSH terminal, SFTP, tunnels, RDP/VNC/Telnet, server statistics and Docker management in one web interface. |
+| 13 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png" width="32"/><br>[Hermes Agent](https://github.com/NousResearch/hermes-agent) | 1.0.4 | A self-hosted AI agent by Nous Research with persistent memory, skills, scheduled tasks and messaging gateways. |
 
 
 ## 💡 Frequently Asked Questions
