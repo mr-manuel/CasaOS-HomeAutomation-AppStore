@@ -8,10 +8,12 @@ services:
     # Hawser refuses to start in Standard mode without a token. If TOKEN is
     # empty, generate a random token on first start and keep it in
     # /DATA/AppData/hawser/config/token, so it survives updates.
+    # TOKEN is read with $$(printenv TOKEN), not $$TOKEN: CasaOS/ZimaOS
+    # interpolate the compose file twice, which empties plain $$VAR references.
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        if [ -z "$$TOKEN" ]; then
+        if [ -z "$$(printenv TOKEN)" ]; then
           if [ ! -s /config/token ]; then
             echo "No TOKEN set. Generating /DATA/AppData/hawser/config/token"
             mkdir -p /config

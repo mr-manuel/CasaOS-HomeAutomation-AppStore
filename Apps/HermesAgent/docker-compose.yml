@@ -11,6 +11,10 @@ services:
   #     to .env (only if none is configured yet)
   # Existing settings are never overwritten. The gateway's own startup hook
   # hands both files to the unprivileged hermes user afterwards.
+  #
+  # Shell values only use the $$(...) form: CasaOS/ZimaOS interpolate the
+  # compose file twice, which empties plain $$VAR references but leaves
+  # $$(...) alone.
   hermes-agent-init:
     container_name: hermes-agent-init
     image: nousresearch/hermes-agent:v1.0.4
@@ -35,11 +39,16 @@ services:
           cp /opt/hermes/.env.example .env
         fi
         touch .env
-        if ! grep -q '^HERMES_DASHBOARD_BASIC_AUTH_USERNAME=..*' .env; then
+        # Drop blank sign-in lines (e.g. from the .env template) so they
+        # cannot shadow the generated values.
+        grep -v -x -E 'HERMES_DASHBOARD_BASIC_AUTH_(USERNAME|PASSWORD|PASSWORD_HASH|SECRET)=' .env > .env.tmp || true
+        cat .env.tmp > .env
+        rm -f .env.tmp
+        if ! grep -q -E '^HERMES_DASHBOARD_BASIC_AUTH_(PASSWORD|PASSWORD_HASH)=.' .env; then
           echo "Generating Webapp sign-in (user admin) in .env"
-          pw="$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-          secret="$$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-          printf '\nHERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin\nHERMES_DASHBOARD_BASIC_AUTH_PASSWORD=%s\nHERMES_DASHBOARD_BASIC_AUTH_SECRET=%s\n' "$$pw" "$$secret" >> .env
+          printf '\nHERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin\nHERMES_DASHBOARD_BASIC_AUTH_PASSWORD=%s\nHERMES_DASHBOARD_BASIC_AUTH_SECRET=%s\n' \
+            "$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+            "$$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" >> .env
         fi
     network_mode: none
     restart: on-failure
