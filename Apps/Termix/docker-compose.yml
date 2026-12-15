@@ -1,0 +1,90 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: termix
+services:
+  termix:
+    container_name: termix
+    image: ghcr.io/termix-ssh/termix:26.12.1
+    environment:
+      PORT: "8080"
+      PUID: "1000"
+      PGID: "1000"
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8093"
+        protocol: tcp
+    restart: unless-stopped
+    # The container starts as root only to hand /app/data to PUID/PGID, then
+    # runs as that user. These are the only capabilities that step needs
+    # (taken from the upstream docker-compose.yml).
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/termix/data
+        target: /app/data
+    x-casaos:
+      envs:
+        - container: PUID
+          description:
+            en_us: User ID that owns the data folder.
+        - container: PGID
+          description:
+            en_us: Group ID that owns the data folder.
+      ports:
+        - container: "8080"
+          description:
+            en_us: Web interface
+      volumes:
+        - container: /app/data
+          description:
+            en_us: Contains the database, hosts, credentials and settings.
+x-casaos:
+  architectures:
+    - amd64
+    - arm64
+  author: mr-manuel
+  category: Home Automation
+  description:
+    en_us: |
+      Visit [Termix](https://github.com/Termix-SSH/Termix) for more details. Check the [documentation](https://docs.termix.site) for further settings.
+
+      Web-based SSH terminal, SFTP file manager, SSH tunnels, RDP/VNC/Telnet, server statistics, Docker management, snippets and credential management.
+  developer: Termix-SSH
+  icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png
+  index: /
+  main: termix
+  port_map: "8093"
+  project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
+  store_app_id: termix
+  tagline:
+    en_us: |
+      Termix is an open-source, self-hosted server management platform: a self-hosted alternative to Termius for SSH, remote desktop and server monitoring in one web interface.
+  thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png
+  tips:
+    before_install:
+      en_us: |
+        Termix will be reachable at port `8093`.
+
+        On first start, open the web interface to create the admin account. Termix stores SSH keys and passwords, so do not expose it directly to the internet.
+
+        To connect to this server itself, turn off "Enable Status Checks" in the host's settings. OpenSSH on the server briefly blocks Termix after each status check, so the connection fails with "Connection lost before handshake".
+
+        [Website](https://github.com/Termix-SSH/Termix) &bull; [Documentation](https://docs.termix.site)
+  title:
+    en_us: Termix
