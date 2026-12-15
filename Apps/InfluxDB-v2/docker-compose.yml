@@ -29,23 +29,24 @@ services:
       ports:
         - container: "8092"
           description:
-            en_us: ""
+            en_US: ""
       volumes:
         - container: /etc/influxdb2
           description:
-            en_us: Contains all configuration files.
+            en_US: Contains all configuration files.
         - container: /var/lib/influxdb2
           description:
-            en_us: Contains all database files.
+            en_US: Contains all database files.
 x-casaos:
+  id: io.github.mr-manuel.influxdb-v2
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Database
+  category: Developer
   description:
-    en_us: |
+    en_US: |
       Visit [Influx Data](https://www.influxdata.com/influxdb/) for more details. Check the [documentation](https://docs.influxdata.com/influxdb/v2.7/) for further settings.
 
       🚨 Note: This app will always stay on the latest version of 2.x. If you want to upgrade always to the latest version install `InfluxDB` instead.
@@ -64,14 +65,15 @@ x-casaos:
     - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v2/screenshot-6.png
   store_app_id: influxdb-v2
   tagline:
-    en_us: |
+    en_US: |
       Manage all types of time series data in a single, purpose-built database.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v2/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         The database will be reachable at port `8092`.
 
         [Website](https://www.influxdata.com/influxdb/) &bull; [Documentation](https://docs.influxdata.com/influxdb/v2.7/)
   title:
-    en_us: InfluxDB v2
+    en_US: InfluxDB v2
+  version: "2.7.12"

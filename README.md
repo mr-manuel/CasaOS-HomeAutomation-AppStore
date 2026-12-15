@@ -27,15 +27,23 @@ You like the project and you want to support me?
 
 ## 🔥 Introduction
 
-The **HomeAutomation AppStore** is a custom appstore built to work for [CasaOS](https://github.com/IceWhaleTech/CasaOS).
+The **HomeAutomation AppStore** is a custom appstore built to work for [CasaOS](https://github.com/IceWhaleTech/CasaOS) and [ZimaOS](https://github.com/IceWhaleTech/ZimaOS).
 
 This custom appstore for CasaOS contains some additional configurations of docker images.
 
 
 ### 💎 CasaOS HomeAutomation Appstore URL
 
+For **CasaOS**:
+
 ```bash
 https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/latest.zip
+```
+
+For **ZimaOS** (v2 store format):
+
+```bash
+https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json
 ```
 
 
@@ -66,20 +74,28 @@ https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/la
 
 | # | Application  | Version | Description |
 | :---: | :---: | --- | --- |
-| 1 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Frigate/icon.png" width="32"/><br>[Frigate NVR](https://frigate.video) | 0.12.1 | A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras. |
-| 2 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB/icon.png" width="32"/><br>[InfluxDB](https://www.influxdata.com/influxdb/) | latest | Manage all types of time series data in a single, purpose-built database. |
+| 1 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Frigate/icon.png" width="32"/><br>[Frigate NVR](https://frigate.video) | 0.18.4 | A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras. |
+| 2 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB/icon.png" width="32"/><br>[InfluxDB](https://www.influxdata.com/influxdb/) | 2.10.3 | Manage all types of time series data in a single, purpose-built database. |
 | 3 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v1/icon.png" width="32"/><br>[InfluxDB v1](https://www.influxdata.com/influxdb/) | 1.8.10 | Manage all types of time series data in a single, purpose-built database. |
-| 4 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v2/icon.png" width="32"/><br>[InfluxDB v2](https://www.influxdata.com/influxdb/) | 2.7.1 | Manage all types of time series data in a single, purpose-built database. |
-| 5 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mosquitto/icon.png" width="32"/><br>[Mosquitto](https://mosquitto.org) | 2.0.16 | Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers. |
-| 6 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Portainer-Agent/icon.png" width="32"/><br>[Portainer Agent](https://docs.portainer.io/admin/environments/add/docker/agent) | 2.18.4 | The Portainer Agent container is used by Portainer to communicate with the Portainer Server instance and provide access to the node's resources. |
-| 7 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik/icon.png" width="32"/><br>[Traefik](https://traefik.io) | latest | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
-| 8 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v1/icon.png" width="32"/><br>[Traefik v1](https://traefik.io) | 1.7 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
-| 9 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v2/icon.png" width="32"/><br>[Traefik v2](https://traefik.io) | 2.10 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
-| 10 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v3/icon.png" width="32"/><br>[Traefik v3](https://traefik.io) | 3.0 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
+| 4 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/InfluxDB-v2/icon.png" width="32"/><br>[InfluxDB v2](https://www.influxdata.com/influxdb/) | 2.7.12 | Manage all types of time series data in a single, purpose-built database. |
+| 5 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mosquitto/icon.png" width="32"/><br>[Mosquitto](https://mosquitto.org) | 2.1.4 | Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers. |
+| 6 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Portainer-Agent/icon.png" width="32"/><br>[Portainer Agent](https://docs.portainer.io/admin/environments/add/docker/agent) | 2.45.5 | The Portainer Agent container is used by Portainer to communicate with the Portainer Server instance and provide access to the node's resources. |
+| 7 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik/icon.png" width="32"/><br>[Traefik](https://traefik.io) | 3.8.2 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
+| 8 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v1/icon.png" width="32"/><br>[Traefik v1](https://traefik.io) | 1.7.34 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
+| 9 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v2/icon.png" width="32"/><br>[Traefik v2](https://traefik.io) | 2.11.66 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
+| 10 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik-v3/icon.png" width="32"/><br>[Traefik v3](https://traefik.io) | 3.1.7 | Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured. |
 | 11 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/MagicMirror/icon.png" width="32"/><br>[MagicMirror²](https://magicmirror.builders) | 2.38.0 | An open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant. |
 | 12 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png" width="32"/><br>[Termix](https://github.com/Termix-SSH/Termix) | 26.12.1 | A self-hosted server management platform with SSH terminal, SFTP, tunnels, RDP/VNC/Telnet, server statistics and Docker management in one web interface. |
 | 13 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png" width="32"/><br>[Hermes Agent](https://github.com/NousResearch/hermes-agent) | 1.0.4 | A self-hosted AI agent by Nous Research with persistent memory, skills, scheduled tasks and messaging gateways. |
 | 14 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/icon.png" width="32"/><br>[Clipboard Bridge](https://mattboxx.github.io/Clipboard-Bridge/) | 1.0.11 | Share text, photos and files between Windows, Android and Apple Shortcuts, with a browser interface and persistent history. |
+| 15 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zigbee2MQTT/icon.png" width="32"/><br>[Zigbee2MQTT](https://www.zigbee2mqtt.io) | 2.14.4 | Zigbee2MQTT allows you to use your Zigbee devices without the vendor's bridge or gateway. It bridges events and allows you to control your Zigbee devices via MQTT. |
+| 16 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/KinetiRx/icon.png" width="32"/><br>[KinetiRx](https://kinetirx.nodedr.com) | 1.6.14 | Pharmacy and clinic management: POS, inventory, patients and daily accounts in one app. |
+| 17 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mavri/icon.png" width="32"/><br>[Mavri](https://github.com/Raktim94/mavri) | 2.5.0 | Self-hosted invoicing, quotes and payments with an API and MCP server. |
+| 18 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Nodedr-OrderRestro/icon.png" width="32"/><br>[Nodedr OrderRestro](https://orderrestro.nodedr.com/) | 1.45.0 | Offline-first restaurant management: POS, kitchen display, tables and reservations. |
+| 19 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/NodeDR-POS/icon.png" width="32"/><br>[NodeDR POS](https://www.nodedr.com) | 1.7.0 | Offline-first point of sale and inventory for small retail shops. |
+| 20 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Rechvix/icon.png" width="32"/><br>[Rechvix](https://github.com/Raktim94/rechvix) | 0.23.2 | Self-hosted invoicing, CRM, stock and accounts with tax workpapers for India, Spain, the UK and the US. |
+| 21 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Submify/icon.png" width="32"/><br>[Submify](https://submify.nodedr.com/) | 0.5.1 | Self-hosted, API-first form-submission and file-upload backend. |
+| 22 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zulivio/icon.png" width="32"/><br>[Zulivio](https://zulivio.nodedr.com/) | 1.12.1 | Open-source CRM and workforce operations: employees, assignments, attendance and reporting. |
 
 
 ## 💡 Frequently Asked Questions

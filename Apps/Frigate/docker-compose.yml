@@ -81,29 +81,30 @@ services:
       ports:
         - container: "5000"
           description:
-            en_us: "Web GUI port"
+            en_US: "Web GUI port"
         - container: "8554"
           description:
-            en_us: "RTSP feeds"
+            en_US: "RTSP feeds"
         - container: "8555"
           description:
-            en_us: "WebRTC over tcp and udp"
+            en_US: "WebRTC over tcp and udp"
       volumes:
         - container: /config
           description:
-            en_us: Contains all configuration files.
+            en_US: Contains all configuration files.
         - container: /media/frigate
           description:
-            en_us: Contains database and all media files.
+            en_US: Contains database and all media files.
 x-casaos:
+  id: io.github.mr-manuel.frigate
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Surveillance
+  category: Home
   description:
-    en_us: |
+    en_US: |
       Use of a Google Coral Accelerator is optional, but highly recommended. The Coral will outperform even the best CPUs and can process 100+ FPS with very little overhead.
 
       * Tight integration with Home Assistant via a custom component
@@ -134,14 +135,15 @@ x-casaos:
     - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Frigate/screenshot-7.png
   store_app_id: frigate
   tagline:
-    en_us: |
+    en_US: |
       A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Frigate/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         Frigate will use ports `5000/tcp`, `8554/tcp`, `8555/tcp` and `8555/udp`. After installing further setup is needed.
 
         [Website](https://frigate.video) &bull; [Documentation](https://docs.frigate.video/guides/getting_started)
   title:
-    en_us: Frigate NVR
+    en_US: Frigate NVR
+  version: "0.18.4"

@@ -42,41 +42,42 @@ services:
       envs:
         - container: CLIPBOARD_TOKEN
           description:
-            en_us: Optional API token. Empty leaves the shared API open.
+            en_US: Optional API token. Empty leaves the shared API open.
         - container: CLIPBOARD_PASSWORD
           description:
-            en_us: Optional web password. It does not protect the API on its own.
+            en_US: Optional web password. It does not protect the API on its own.
         - container: CLIPBOARD_ACCOUNTS
           description:
-            en_us: Optional isolated accounts, comma-separated user:password pairs.
+            en_US: Optional isolated accounts, comma-separated user:password pairs.
         - container: CLIPBOARD_ACCOUNTS_FILE
           description:
-            en_us: Optional account file inside the container, e.g. /data/accounts.txt.
+            en_US: Optional account file inside the container, e.g. /data/accounts.txt.
         - container: CLIPBOARD_MAX_HISTORY
           description:
-            en_us: Retained entries per clipboard space.
+            en_US: Retained entries per clipboard space.
         - container: CLIPBOARD_MAX_UPLOAD_MB
           description:
-            en_us: Maximum upload request size in MB.
+            en_US: Maximum upload request size in MB.
         - container: CLIPBOARD_SESSION_DAYS
           description:
-            en_us: Remembered web login duration, from 1 to 3650 days.
+            en_US: Remembered web login duration, from 1 to 3650 days.
       ports:
         - container: "5088"
           description:
-            en_us: Web interface and clipboard API
+            en_US: Web interface and clipboard API
       volumes:
         - container: /data
           description:
-            en_us: Contains clipboard history, files and the session key.
+            en_US: Contains clipboard history, files and the session key.
 x-casaos:
+  id: io.github.mr-manuel.clipboard-bridge
   architectures:
     - amd64
     - arm64
   author: mr-manuel
-  category: Home Automation
+  category: Productivity
   description:
-    en_us: |
+    en_US: |
       Visit [Clipboard Bridge](https://mattboxx.github.io/Clipboard-Bridge/) for more details. Check the [documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md) for further settings.
 
       Share text, photos and files between Windows, Android and Apple Shortcuts over a trusted LAN or private VPN. Includes a browser interface, persistent history, grouped files and optional isolated accounts.
@@ -91,16 +92,17 @@ x-casaos:
     - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/screenshot-2.png
   store_app_id: clipboard-bridge
   tagline:
-    en_us: |
+    en_US: |
       Share your clipboard, photos and files across your home devices.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/ClipboardBridge/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         Clipboard Bridge will be reachable at port `5088`.
 
         Authentication is disabled by default: with empty settings the shared clipboard is open to everyone who can reach the port. The web password and the API token are separate protections. HTTP is not encrypted, so use it only on a trusted LAN or private VPN and do not expose port `5088` to the internet.
 
         [Website](https://mattboxx.github.io/Clipboard-Bridge/) &bull; [Documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md)
   title:
-    en_us: Clipboard Bridge
+    en_US: Clipboard Bridge
+  version: "1.0.11"

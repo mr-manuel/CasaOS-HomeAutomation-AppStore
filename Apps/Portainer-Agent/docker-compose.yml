@@ -25,23 +25,24 @@ services:
       ports:
         - container: "9001"
           description:
-            en_us: ""
+            en_US: ""
       volumes:
         - container: /var/run/docker.sock
           description:
-            en_us: Access to Docker socket to read and write informations.
+            en_US: Access to Docker socket to read and write informations.
         - container: /var/lib/docker/volumes
           description:
-            en_us: Access to Docker volumes to be able to browse data in Portainer.
+            en_US: Access to Docker volumes to be able to browse data in Portainer.
 x-casaos:
+  id: io.github.mr-manuel.portainer-agent
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Utilities
+  category: Developer
   description:
-    en_us: |
+    en_US: |
       Check the [documentation](https://docs.portainer.io/admin/environments/add/docker/agent) for further settings.
   developer: Portainer
   icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Portainer-Agent/icon.png
@@ -51,14 +52,15 @@ x-casaos:
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: portainer-agent
   tagline:
-    en_us: |
+    en_US: |
       The Portainer Agent container is used by Portainer to communicate with the Portainer Server instance and provide access to the node's resources.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Portainer-Agent/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         The agent will be reachable at port `9001`.
 
         [Website](https://portainer.io) &bull; [Documentation](https://docs.portainer.io/admin/environments/add/docker/agent)
   title:
-    en_us: Portainer-Agent
+    en_US: Portainer-Agent
+  version: "2.45.5"

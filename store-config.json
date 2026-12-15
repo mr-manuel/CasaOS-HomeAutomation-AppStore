@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "store_id": "io.github.mr-manuel.homeautomation",
+  "name": {
+    "en_US": "HomeAutomation AppStore"
+  },
+  "description": {
+    "en_US": "Additional apps to make your home smart: MQTT, Zigbee, NVR, time series databases, reverse proxies and more."
+  },
+  "maintainer": "mr-manuel",
+  "url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore"
+}

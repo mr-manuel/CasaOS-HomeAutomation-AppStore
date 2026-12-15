@@ -9,7 +9,7 @@ services:
       sh -c '
         if [ ! -f "/etc/traefik/traefik.yml" ]; then
           echo -n "No config file found. Downloading config from GitHub... "
-          wget -O /etc/traefik/traefik.yml https://raw.githubusercontent.com/traefik/traefik/v2.10/traefik.sample.yml
+          wget -O /etc/traefik/traefik.yml https://raw.githubusercontent.com/traefik/traefik/v3.8/traefik.sample.yml
           if [ $? -eq 0 ]; then
             echo "done."
           else
@@ -53,29 +53,30 @@ services:
       ports:
         - container: "81"
           description:
-            en_us: "HTTP port"
+            en_US: "HTTP port"
         - container: "443"
           description:
-            en_us: "HTTPS port"
+            en_US: "HTTPS port"
         - container: "8080"
           description:
-            en_us: "Web UI port"
+            en_US: "Web UI port"
       volumes:
         - container: /var/run/docker.sock
           description:
-            en_us: Access to Docker socket to read container informations and automatically create entries.
+            en_US: Access to Docker socket to read container informations and automatically create entries.
         - container: /etc/traefik
           description:
-            en_us: Contains all configuration files.
+            en_US: Contains all configuration files.
 x-casaos:
+  id: io.github.mr-manuel.traefik
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Network
+  category: Networking
   description:
-    en_us: |
+    en_US: |
       Traefik allows you to access multiple containers on the same IP via port HTTP/HTTP and hostnames. Since Traefik reads the Docker containers it automatically searches for an open port and makes it available.
 
       By default Traefik will use port `81` for `HTTP`, port `443` for `HTTPS` and port `8080` for the dashboard. If you want to use port `80` for `HTTP`, then you have first to change the WebUI port of CasaOS first under the settings in the top left menu. After deploying the container you can change the port mapping from `81` to `80`.
@@ -98,14 +99,15 @@ x-casaos:
     - https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik/screenshot-6.png
   store_app_id: traefik
   tagline:
-    en_us: |
+    en_US: |
       Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Traefik/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         By default Traefik will use port `81` for `HTTP`, port `443` for `HTTPS` and port `8080` for the dashboard. If you want to use port `80` for `HTTP`, then you have first to change the WebUI port of CasaOS first under the settings in the top left menu. After deploying the container you can change the port mapping from `81` to `80`.
 
         [Website](https://traefik.io) &bull; [Documentation](https://doc.traefik.io/traefik/)
   title:
-    en_us: Traefik
+    en_US: Traefik
+  version: "3.8.2"

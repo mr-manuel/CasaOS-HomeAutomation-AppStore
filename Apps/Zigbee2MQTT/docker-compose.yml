@@ -4,18 +4,6 @@ name: zigbee2mqtt
 services:
   zigbee2mqtt:
     container_name: zigbee2mqtt
-    command: >
-        sh -c '
-          CONFIG_FILE="/app/data/configuration.yaml"
-          if [ ! -f "$CONFIG_FILE" ]; then
-            echo "No config file found. Creating one..."
-            if [ ! -d "/app/data" ]; then
-              echo "Creating directory /app/data..."
-              mkdir -p /app/data
-            fi
-            wget -O /app/data/configuration.yaml https://raw.githubusercontent.com/Koenkk/zigbee2mqtt/master/data/configuration.yaml
-            echo "Config file downloaded successfully."
-          fi'
     image: koenkk/zigbee2mqtt:latest
     labels:
       icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zigbee2MQTT/icon.png
@@ -40,38 +28,41 @@ services:
       ports:
         - container: "8080"
           description:
-            en_us: ""
+            en_US: Web interface and first-start setup
       volumes:
         - container: /app/data
           description:
-            en_us: Contains all data files.
+            en_US: Contains all data files.
 x-casaos:
+  id: io.github.mr-manuel.zigbee2mqtt
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Home Automation
+  category: Home
   description:
-    en_us: |
+    en_US: |
       Visit [Zigbee2MQTT](https://www.zigbee2mqtt.io) for more details. Check the [documentation](https://www.zigbee2mqtt.io/guide/getting-started/) for further settings.
   developer: Koenkk (Koen Kanters)
   icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zigbee2MQTT/icon.png
-  # index: "/"
+  index: /
   main: zigbee2mqtt
-  # port_map: "8080"
+  port_map: "8080"
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: zigbee2mqtt
   tagline:
-    en_us: |
+    en_US: |
       Zigbee2MQTT allows you to use your Zigbee devices without the vendor's bridge or gateway. It bridges events and allows you to control your Zigbee devices via MQTT. In this way you can integrate your Zigbee devices with whatever smart home infrastructure you are using.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zigbee2MQTT/icon.png
   tips:
     before_install:
-      en_us: |
-        The Zigbee2MQTT will be reachable at port `8080`.
+      en_US: |
+        Zigbee2MQTT will be reachable at port `8080`.
 
-        Please configure the configuration.yaml of Zigbee2MQTT based on [here](https://www.zigbee2mqtt.io/guide/installation/01_linux.html#configuring).
+        On first start (when no `configuration.yaml` exists yet) the web interface shows the onboarding page, where you select your Zigbee adapter and MQTT broker. The configuration is then saved to `/DATA/AppData/zigbee2mqtt/data/configuration.yaml`.
+
         [Website](https://www.zigbee2mqtt.io/) &bull; [Documentation](https://www.zigbee2mqtt.io/guide/getting-started/)
   title:
-    en_us: Zigbee2MQTT
+    en_US: Zigbee2MQTT
+  version: "2.14.4"

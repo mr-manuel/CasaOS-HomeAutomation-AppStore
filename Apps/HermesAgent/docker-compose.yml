@@ -52,7 +52,7 @@ services:
       volumes:
         - container: /opt/data
           description:
-            en_us: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
+            en_US: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
 
   hermes-agent:
     container_name: hermes-agent
@@ -83,26 +83,27 @@ services:
       envs:
         - container: HERMES_UID
           description:
-            en_us: User ID the agent runs as and that owns the data folder.
+            en_US: User ID the agent runs as and that owns the data folder.
         - container: HERMES_GID
           description:
-            en_us: Group ID the agent runs as and that owns the data folder.
+            en_US: Group ID the agent runs as and that owns the data folder.
       ports:
         - container: "9120"
           description:
-            en_us: Webapp
+            en_US: Webapp
       volumes:
         - container: /opt/data
           description:
-            en_us: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
+            en_US: Contains config.yaml, .env (API keys and Webapp password), sessions, memories and skills.
 x-casaos:
+  id: io.github.mr-manuel.hermes-agent
   architectures:
     - amd64
     - arm64
   author: mr-manuel
-  category: Home Automation
+  category: AI
   description:
-    en_us: |
+    en_US: |
       Visit [Hermes Agent](https://github.com/NousResearch/hermes-agent) for more details. Check the [documentation](https://hermesagent.com/docs/user-guide/docker) for further settings.
 
       A self-hosted AI agent by Nous Research with persistent memory, skills, scheduled tasks and messaging gateways (Telegram, Discord, Slack, WhatsApp and more). It works with many LLM providers, including local models.
@@ -114,12 +115,12 @@ x-casaos:
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: hermes-agent
   tagline:
-    en_us: |
+    en_US: |
       Hermes Agent is a self-hosted AI agent that remembers, learns skills and works for you through a web app and your chat apps.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/HermesAgent/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         The Hermes Webapp will be reachable at port `9120`.
 
         Sign in with the user `admin`. The password is generated on first start: it is the value of `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` in `/DATA/AppData/hermes-agent/data/.env`.
@@ -130,4 +131,5 @@ x-casaos:
 
         [Website](https://github.com/NousResearch/hermes-agent) &bull; [Documentation](https://hermesagent.com/docs/user-guide/docker)
   title:
-    en_us: Hermes Agent
+    en_US: Hermes Agent
+  version: "1.0.4"

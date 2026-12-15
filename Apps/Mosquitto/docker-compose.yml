@@ -46,23 +46,24 @@ services:
       ports:
         - container: "1883"
           description:
-            en_us: ""
+            en_US: ""
       volumes:
         - container: /mosquitto/config
           description:
-            en_us: Contains all configuration files.
+            en_US: Contains all configuration files.
         - container: /mosquitto/data
           description:
-            en_us: Contains all data files.
+            en_US: Contains all data files.
 x-casaos:
+  id: io.github.mr-manuel.mosquitto
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Home Automation
+  category: Home
   description:
-    en_us: |
+    en_US: |
       Visit [Eclipse Mosquitto](https://mosquitto.org) for more details. Check the [documentation](https://mosquitto.org/documentation/) for further settings.
   developer: Eclipse Mosquitto
   icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mosquitto/icon.png
@@ -72,14 +73,15 @@ x-casaos:
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: mosquitto
   tagline:
-    en_us: |
+    en_US: |
       Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mosquitto/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         The MQTT broker will be reachable at port `1883`.
 
         [Website](https://mosquitto.org) &bull; [Documentation](https://mosquitto.org/documentation/)
   title:
-    en_us: Mosquitto
+    en_US: Mosquitto
+  version: "2.1.4"

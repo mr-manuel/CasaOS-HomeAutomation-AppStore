@@ -42,26 +42,27 @@ services:
       envs:
         - container: PUID
           description:
-            en_us: User ID that owns the data folder.
+            en_US: User ID that owns the data folder.
         - container: PGID
           description:
-            en_us: Group ID that owns the data folder.
+            en_US: Group ID that owns the data folder.
       ports:
         - container: "8080"
           description:
-            en_us: Web interface
+            en_US: Web interface
       volumes:
         - container: /app/data
           description:
-            en_us: Contains the database, hosts, credentials and settings.
+            en_US: Contains the database, hosts, credentials and settings.
 x-casaos:
+  id: io.github.mr-manuel.termix
   architectures:
     - amd64
     - arm64
   author: mr-manuel
-  category: Home Automation
+  category: Developer
   description:
-    en_us: |
+    en_US: |
       Visit [Termix](https://github.com/Termix-SSH/Termix) for more details. Check the [documentation](https://docs.termix.site) for further settings.
 
       Web-based SSH terminal, SFTP file manager, SSH tunnels, RDP/VNC/Telnet, server statistics, Docker management, snippets and credential management.
@@ -73,12 +74,12 @@ x-casaos:
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: termix
   tagline:
-    en_us: |
+    en_US: |
       Termix is an open-source, self-hosted server management platform: a self-hosted alternative to Termius for SSH, remote desktop and server monitoring in one web interface.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Termix/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         Termix will be reachable at port `8093`.
 
         On first start, open the web interface to create the admin account. Termix stores SSH keys and passwords, so do not expose it directly to the internet.
@@ -87,4 +88,5 @@ x-casaos:
 
         [Website](https://github.com/Termix-SSH/Termix) &bull; [Documentation](https://docs.termix.site)
   title:
-    en_us: Termix
+    en_US: Termix
+  version: "26.12.1"

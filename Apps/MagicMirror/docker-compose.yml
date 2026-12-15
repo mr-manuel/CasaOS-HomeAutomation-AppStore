@@ -48,30 +48,31 @@ services:
       envs:
         - container: TZ
           description:
-            en_us: Time zone used by the clock and calendar modules, e.g. Europe/Berlin.
+            en_US: Time zone used by the clock and calendar modules, e.g. Europe/Berlin.
         - container: MM_SHOW_CURSOR
           description:
-            en_us: Show the mouse cursor in the browser (true/false).
+            en_US: Show the mouse cursor in the browser (true/false).
       ports:
         - container: "8080"
           description:
-            en_us: Web interface
+            en_US: Web interface
       volumes:
         - container: /opt/magic_mirror/config
           description:
-            en_us: Contains config.js and custom.css.
+            en_US: Contains config.js and custom.css.
         - container: /opt/magic_mirror/modules
           description:
-            en_us: Contains third-party modules.
+            en_US: Contains third-party modules.
 x-casaos:
+  id: io.github.mr-manuel.magicmirror
   architectures:
     - amd64
     - arm64
     - arm
   author: mr-manuel
-  category: Home Automation
+  category: Home
   description:
-    en_us: |
+    en_US: |
       Visit [MagicMirror²](https://magicmirror.builders) for more details. Check the [documentation](https://docs.magicmirror.builders) for further settings.
 
       This app runs MagicMirror² in server-only mode: open it in any browser (for example a tablet or a Raspberry Pi in kiosk mode behind a mirror) to display it.
@@ -83,12 +84,12 @@ x-casaos:
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: magicmirror
   tagline:
-    en_us: |
+    en_US: |
       MagicMirror² is an open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant.
   thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/MagicMirror/icon.png
   tips:
     before_install:
-      en_us: |
+      en_US: |
         MagicMirror² will be reachable at port `8085`.
 
         On first start a default `config.js` is created in `/DATA/AppData/magicmirror/config`. It allows access from all IP addresses (`ipWhitelist: []`), so only use it on a trusted network. Restart the app after editing `config.js`.
@@ -97,4 +98,5 @@ x-casaos:
 
         [Website](https://magicmirror.builders) &bull; [Documentation](https://docs.magicmirror.builders) &bull; [Docker image](https://khassel.gitlab.io/magicmirror/)
   title:
-    en_us: MagicMirror²
+    en_US: MagicMirror²
+  version: "2.38.0"

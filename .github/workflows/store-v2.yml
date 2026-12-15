@@ -1,0 +1,71 @@
+name: Build v2 store
+
+# Builds the v2 app store (used by ZimaOS) from Apps/*/docker-compose.yml,
+# store-config.json and supported-languages.json, and publishes it to the
+# gh-pages branch. The v1 zip used by CasaOS is still provided by release.yml
+# (the "latest" tag archive).
+#
+# v2 store URL: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: store-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Restore build caches
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/build_appstore
+          key: build-appstore-cache-${{ github.run_id }}
+          restore-keys: |
+            build-appstore-cache-
+
+      - name: Build v2 dist
+        uses: IceWhaleTech/build-appstore-action@v1
+        with:
+          source: .
+          output: dist
+          base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
+          cache-file: .cache/build_appstore/image-size-cache.json
+          digest-cache-file: .cache/build_appstore/image-digest-cache.json
+          report-json: out/build-v2-report.json
+
+      - name: Save build caches
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/build_appstore
+          key: build-appstore-cache-${{ github.run_id }}
+
+      - name: Upload build report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-v2-report
+          path: out/build-v2-report.json
+          if-no-files-found: ignore
+
+      - name: Deploy to gh-pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist
+          force_orphan: true

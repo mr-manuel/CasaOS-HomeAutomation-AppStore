@@ -99,6 +99,7 @@ x-casaos:
   index: /
   scheme: http
   port_map: "8473"
+  version: "2.5.0"
   website: "https://www.nodedr.com"
   repo: "https://github.com/Raktim94/mavri"
   support: "https://github.com/Raktim94/mavri/issues"
