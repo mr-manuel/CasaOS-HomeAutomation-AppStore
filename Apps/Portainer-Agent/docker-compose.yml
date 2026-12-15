@@ -46,9 +46,9 @@ x-casaos:
       Check the [documentation](https://docs.portainer.io/admin/environments/add/docker/agent) for further settings.
   developer: Portainer
   icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Portainer-Agent/icon.png
-  # index: "/"
+  index: /
   main: portainer-agent
-  # port_map: "9001"
+  port_map: "9001"
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: portainer-agent
   tagline:

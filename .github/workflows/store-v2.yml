@@ -1,17 +1,25 @@
 name: Build v2 store
 
 # Builds the v2 app store (used by ZimaOS) from Apps/*/docker-compose.yml,
-# store-config.json and supported-languages.json, and publishes it to the
-# gh-pages branch. The v1 zip used by CasaOS is still provided by release.yml
-# (the "latest" tag archive).
+# store-config.json and supported-languages.json with the official
+# IceWhaleTech/build-appstore-action, and publishes it to the gh-pages branch.
+# The v1 zip used by CasaOS is still provided by release.yml (the "latest" tag
+# archive).
 #
 # v2 store URL: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/store.json
+#
+# The build pins every image to its digest per architecture. Digests are
+# resolved fresh on every run (only image sizes are cached), and the weekly
+# schedule rebuilds the store so apps using floating tags such as "latest" or
+# "stable" pick up new image releases.
 
 on:
   push:
     branches:
       - master
   pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -28,30 +36,49 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Restore build caches
+      - name: Restore image size cache
         uses: actions/cache/restore@v4
         with:
-          path: .cache/build_appstore
-          key: build-appstore-cache-${{ github.run_id }}
+          path: .cache/build_appstore/image-size-cache.json
+          key: build-appstore-size-cache-${{ github.run_id }}
           restore-keys: |
-            build-appstore-cache-
+            build-appstore-size-cache-
 
       - name: Build v2 dist
+        id: build
         uses: IceWhaleTech/build-appstore-action@v1
         with:
           source: .
           output: dist
           base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
           cache-file: .cache/build_appstore/image-size-cache.json
-          digest-cache-file: .cache/build_appstore/image-digest-cache.json
+          digest-cache-file: out/image-digest-cache.json
           report-json: out/build-v2-report.json
 
-      - name: Save build caches
+      - name: Save image size cache
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: .cache/build_appstore
-          key: build-appstore-cache-${{ github.run_id }}
+          path: .cache/build_appstore/image-size-cache.json
+          key: build-appstore-size-cache-${{ github.run_id }}
+
+      - name: Write job summary
+        if: always()
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          p = pathlib.Path("out/build-v2-report.json")
+          if not p.exists():
+              print("## v2 store build\n\nNo build report was written.")
+              raise SystemExit
+          r = json.loads(p.read_text(encoding="utf-8"))
+          s = r.get("summary", {})
+          print(f"## v2 store build: {r.get('status')}\n")
+          print(f"Apps built: {s.get('apps_built')} of {s.get('apps_total')}, "
+                f"errors: {s.get('errors_total')}, warnings: {s.get('warnings_total')}\n")
+          for i in r.get("issues", []):
+              print(f"- **{i.get('severity')}** `{i.get('file', '')}`: {i.get('message')}")
+          EOF
 
       - name: Upload build report
         if: always()
@@ -62,7 +89,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Deploy to gh-pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

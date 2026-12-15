@@ -67,9 +67,9 @@ x-casaos:
       Visit [Eclipse Mosquitto](https://mosquitto.org) for more details. Check the [documentation](https://mosquitto.org/documentation/) for further settings.
   developer: Eclipse Mosquitto
   icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Mosquitto/icon.png
-  # index: "/"
+  index: /
   main: mosquitto
-  # port_map: "1883"
+  port_map: "1883"
   project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
   store_app_id: mosquitto
   tagline:
