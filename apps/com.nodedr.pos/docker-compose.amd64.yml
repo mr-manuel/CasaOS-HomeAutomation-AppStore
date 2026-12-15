@@ -1,0 +1,73 @@
+name: nodedr-pos
+
+services:
+  backend:
+    image: ghcr.io/raktim94/nodedr-pos-backend:1.7.0@sha256:15afda306c1dcbed3a4d141b61b336fa0c60e82628fed4986ba950b562ef3728
+    container_name: nodedr-pos-backend
+    hostname: nodedr-pos-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "file:/app/data/pos.db"
+      PORT: "4000"
+      FRONTEND_ORIGIN: "http://localhost:1994"
+      COOKIE_SECURE: "false"
+      # Spain VERI*FACTU producer identifier (see docs/verifactu.md). Only needed for Spanish installs.
+      VERIFACTU_PRODUCER_ID: ""
+      # In-app "Update now" button (Settings > Updates) -> the updater below.
+      UPDATER_URL: "http://nodedr-pos-updater:8080"
+      UPDATER_TOKEN: "nodedr-pos-updater"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /app/data
+      # Optional direct-USB thermal printing (see backend/src/lib/escposUsb.js).
+      # Bind-mounting the whole /dev/bus/usb tree (rather than a fixed device
+      # path, which only covers device nodes already present at container
+      # start) keeps this working across printer unplug/replug without a
+      # restart. No printer attached is completely fine too — this mount and
+      # the cgroup rules below just make one usable if/when you plug one in.
+      - /dev/bus/usb:/dev/bus/usb
+    device_cgroup_rules:
+      - "c 189:* rmw"
+      - "c 180:* rmw"
+    networks:
+      - nodedr-pos
+  frontend:
+    image: ghcr.io/raktim94/nodedr-pos-frontend:1.7.0@sha256:9b66b903b1384e416c695fcdfc1f5c232c78234ed551c40a9f5856b73f0140da
+    container_name: nodedr-pos-frontend
+    hostname: nodedr-pos-frontend
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "1994"
+        protocol: tcp
+    depends_on:
+      - backend
+    networks:
+      - nodedr-pos
+  updater:
+    image: ghcr.io/raktim94/nodedr-pos-updater:1.7.0@sha256:07a10b2f9e83eb834d889ead86a00467ac79d5fa7cef2c3021d4f7707c182137
+    container_name: nodedr-pos-updater
+    hostname: nodedr-pos-updater
+    restart: unless-stopped
+    environment:
+      UPDATER_TOKEN: "nodedr-pos-updater"
+      TARGET_CONTAINERS: "nodedr-pos-backend,nodedr-pos-frontend"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - nodedr-pos
+networks:
+  nodedr-pos:
+    driver: bridge
+
+x-casaos:
+  id: com.nodedr.pos
+  main: frontend
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/com.nodedr.pos/assets/icon.png
+  title:
+    en_US: NodeDR POS
+  index: /
+  scheme: http
+  port_map: "1994"
+  version: "1.7.0"

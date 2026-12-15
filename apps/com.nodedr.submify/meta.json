@@ -1,0 +1,38 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "NodeDR Infotech Private Limited",
+  "developer": "Raktim94",
+  "category": "Developer",
+  "thumbnail": "/apps/com.nodedr.submify/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.nodedr.submify/assets/screenshot-1.webp",
+    "/apps/com.nodedr.submify/assets/screenshot-2.webp",
+    "/apps/com.nodedr.submify/assets/screenshot-3.webp"
+  ],
+  "tagline": "Self-hosted, API-first form-submission and file-upload backend",
+  "description": "Submify is a free, open-source, self-hostable backend for website\nforms and file uploads: drop-in contact/lead forms with spam-resistant\npublic submit keys, a project dashboard to review and export\nsubmissions, presigned S3-compatible file uploads with a zero-config\nlocal-disk fallback, calendar/booking (event types, availability,\nICS + Telegram reminders), Telegram notifications, and optional\nper-submission sync into Zulivio as CRM leads. Runs entirely on your\nown hardware — no subscription, no data leaving your server.\n\nAccess it from any device on your home network at\n`http://<your-server>:2512`.\n",
+  "tips": {
+    "before_install": "The Postgres password and JWT signing secret are generated\nrandomly on first launch and stored in\n`/DATA/AppData/submify/secrets/` — nothing to configure.\n\nYour data (Postgres database, locally-stored file uploads, and the\ngenerated secrets above) persists at `/DATA/AppData/submify/`,\nfollowing CasaOS/ZimaOS's standard backup/restore convention. Back\nup the whole folder together — losing `secrets/` without the\nmatching `postgres/` data (or vice versa) locks you out.\n\nAfter install, open the app to create your first project and\nsubmit key — no manual configuration or demo data needed. To\naccept file uploads without configuring S3 yourself, the local-disk\nfallback works out of the box.\n"
+  },
+  "update_at": "2026-11-16",
+  "website": "https://submify.nodedr.com/",
+  "repo": "https://github.com/Raktim94/Submify",
+  "support": "https://github.com/Raktim94/Submify/issues",
+  "docs": "https://github.com/Raktim94/Submify#readme",
+  "title": "Submify",
+  "release_note": "0.5.1: behind Cloudflare Tunnel or another TLS proxy the bundled nginx no longer rewrites X-Forwarded-Proto to http, so form snippets and upload URLs are generated with https.\n\n0.5.0: master API keys for AI agents (Settings -> API keys) and a built-in MCP server at /api/v1/mcp with 37 tools; security fixes (atomic first-run registration, sessions end on password change, portal sessions end on portal password change, booking availability enforced, stored integration secrets no longer replayed to a new destination, upload extension follows content type, removing a teammate keeps their projects). Adds one database table (migration 0017) on first start.\n\n0.4.1: security update: zod 4.6.6 (fixes a memory-exhaustion advisory); the MCP server now uses the zod 4 record API. No behaviour changes.\n\n0.1.0: initial CasaOS/ZimaOS store listing — project dashboard,\nspam-resistant public submit keys, file uploads (S3-compatible with\nlocal-disk fallback), calendar/booking, Telegram notifications,\nper-project SMTP email, and optional Zulivio CRM lead sync.\n0.2.0: full calendar/booking UI (month/week/day grid views, event\ntype management, public booking pages with reschedule/cancel, .ics\nexport, Telegram booking reminders), and read-only calendar\nvisibility in the client portal (view-only bookings, no manage\nrights, for portal-shared clients).\n0.3.0: every project now has its own separate calendar — event\ntypes, bookings, and personal agenda items are scoped per project.\nA new dropdown on the dashboard's Calendar tab picks which project's\ncalendar you're viewing or adding events to, and each project's\nclient portal now shows only that project's own bookings instead of\nthe whole account's.\n0.4.0: email notification status — the project's Email tab now shows\nwhether the latest notification was accepted by your SMTP server or\nfailed after retries, with the failure reason. \"Accepted\" is not\ninbox delivery; bounces are not detected.",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "com.nodedr.submify",
+  "version": "0.5.1",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 293823218,
+    "arm64": 290193727
+  }
+}

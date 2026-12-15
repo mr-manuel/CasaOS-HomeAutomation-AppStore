@@ -1,0 +1,34 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: influxdb-v1
+services:
+  influxdb-v1:
+    container_name: influxdb-v1
+    image: influxdb:1.8@sha256:93ee9cd349882c18e69980d85fe4d2d0667c9dcbdd611c019bd1f7816884aa81
+    network_mode: bridge
+    ports:
+      - target: 8086
+        published: "8091"
+        protocol: tcp
+    restart: unless-stopped
+    healthcheck:
+      test: curl --fail -s http://localhost:8086/health || exit 1
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /etc/influxdb
+      - type: bind
+        source: /DATA/AppData/$AppID/data
+        target: /var/lib/influxdb
+x-casaos:
+  id: io.github.mr-manuel.influxdb-v1
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.influxdb-v1/assets/icon.png
+  index: /health
+  main: influxdb-v1
+  port_map: "8091"
+  title:
+    en_US: InfluxDB v1
+  version: "1.8.10"

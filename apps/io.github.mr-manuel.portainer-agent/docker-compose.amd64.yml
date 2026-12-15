@@ -1,0 +1,31 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: portainer-agent
+services:
+  portainer-agent:
+    container_name: portainer-agent
+    image: portainer/agent:latest@sha256:cff802a1a21a47a20f68a994fe7cdfb4fa5c294eee874aecd0a43a83b89da9fc # :latest would also match in this case, since there are no static files
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 9001
+        published: "9001"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /var/lib/docker/volumes
+        target: /var/lib/docker/volumes
+x-casaos:
+  id: io.github.mr-manuel.portainer-agent
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.portainer-agent/assets/icon.png
+  index: /
+  main: portainer-agent
+  port_map: "9001"
+  title:
+    en_US: Portainer-Agent
+  version: "2.45.5"

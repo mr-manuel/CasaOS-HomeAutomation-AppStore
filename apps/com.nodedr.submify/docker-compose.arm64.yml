@@ -1,0 +1,168 @@
+name: submify
+
+services:
+  db:
+    image: postgres:16-alpine@sha256:5b14fc9616acf889e2ed93fb21c5c74a2dbc905ee73950a5bae31a0f6c81f5ce
+    container_name: submify-db
+    hostname: submify-db
+    restart: unless-stopped
+    # Generates a random Postgres password into the persisted secrets volume
+    # on first boot instead of shipping a fixed default — this compose file
+    # is public (CasaOS/ZimaOS store listing), so a hardcoded password would
+    # be a known-public credential on every install that doesn't change it.
+    # POSTGRES_PASSWORD_FILE is the official postgres image's own supported
+    # mechanism for this (see docker-entrypoint.sh's file_env()); db stays a
+    # single long-running container (no separate one-shot init service —
+    # those don't surface cleanly in the CasaOS app-status UI).
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        mkdir -p /run/secrets
+        if [ ! -s /run/secrets/postgres_password ]; then
+          tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32 > /run/secrets/postgres_password
+          chmod 644 /run/secrets/postgres_password
+        fi
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_USER: submify
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+      POSTGRES_DB: submify
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/secrets
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U submify -d submify"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - submify
+
+  api:
+    image: ghcr.io/raktim94/submify-api:0.5.1@sha256:fbdd427a5afbe98475a9fe8537e8d776f742c83f1dcc806b20b929bc2461549a
+    container_name: submify-api
+    hostname: submify-api
+    restart: unless-stopped
+    # Reads the same generated Postgres password (waits briefly in case this
+    # container wins a cold-start race against db) and generates its own
+    # random JWT_SECRET into the same persisted secrets volume on first
+    # boot — same reasoning as db's POSTGRES_PASSWORD_FILE above: this
+    # compose file is public, so a fixed default JWT secret would let
+    # anyone forge auth tokens against any install that hasn't changed it.
+    # `command:` alone would NOT work here — the image already has a fixed
+    # ENTRYPOINT (["/app/submify-api"]), so a plain `command:` override just
+    # becomes extra argv to that binary instead of replacing what actually
+    # runs. `entrypoint:` is required to make this shell wrapper the real
+    # process that execs into submify-api at the end.
+    entrypoint:
+      - sh
+      - -c
+      - |
+        set -e
+        mkdir -p /run/secrets
+        for i in $(seq 1 30); do
+          [ -s /run/secrets/postgres_password ] && break
+          sleep 1
+        done
+        if [ ! -s /run/secrets/jwt_secret ]; then
+          tr -dc 'A-Za-z0-9' </dev/urandom | head -c 48 > /run/secrets/jwt_secret
+          chmod 644 /run/secrets/jwt_secret
+        fi
+        export DATABASE_URL="postgres://submify:$(cat /run/secrets/postgres_password)@submify-db:5432/submify?sslmode=disable"
+        export JWT_SECRET="$(cat /run/secrets/jwt_secret)"
+        exec /app/submify-api
+    environment:
+      PORT: "8080"
+      AUTH_COOKIE_SECURE: "false"
+      ALLOWED_ORIGINS: "http://localhost:2512,http://127.0.0.1:2512"
+      CORS_RELAX_PRIVATE_NETWORKS: "true"
+      CORS_ALLOW_SAME_HOST_ORIGIN: "true"
+      CORS_PUBLIC_SUBMIT_ANY_ORIGIN: "true"
+      CORS_ORIGIN_HOST_SUFFIXES: ""
+      TRUSTED_PROXIES: "127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+      REFRESH_TOKEN_TTL_HOURS: "24"
+      PORTAL_TOKEN_TTL_HOURS: "12"
+      RATE_LIMIT_SENSITIVE_PUBLIC_RPM: "25"
+      RATE_LIMIT_SUBMIT_IP_RPM: "90"
+      RATE_LIMIT_SUBMIT_KEY_RPM: "180"
+      RATE_LIMIT_AUTH_USER_RPM: "600"
+      UPLOAD_MAX_SIZE_BYTES: "26214400"
+      UPLOAD_ALLOWED_MIME: "image/png,image/jpeg,application/pdf,text/plain"
+      PRESIGN_EXPIRY_MINUTES: "10"
+      # Zero-config fallback used whenever a project has no S3-compatible
+      # credentials configured from the dashboard.
+      LOCAL_STORAGE_DIR: "/data/uploads"
+      # Optional global fallback S3 credentials — leave blank to rely on the
+      # local-disk fallback above and/or per-project credentials set from
+      # the dashboard instead.
+      S3_ACCESS_KEY_ID: ""
+      S3_SECRET_ACCESS_KEY: ""
+      GIN_MODE: "release"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/uploads
+        target: /data/uploads
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /run/secrets
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - submify
+  web:
+    image: ghcr.io/raktim94/submify-web:0.5.1@sha256:26fc65f17331e850203be6782541dd761c79dff5ebc2d5911b1cb1171cc18316
+    container_name: submify-web
+    hostname: submify-web
+    restart: unless-stopped
+    environment:
+      NEXT_PUBLIC_API_BASE: "/api/v1"
+      NODEDR_SUBMIT_PUBLIC_KEY: ""
+      NODEDR_SUBMIT_SECRET_KEY: ""
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - api
+    networks:
+      - submify
+
+  nginx:
+    image: ghcr.io/raktim94/submify-nginx:0.5.1@sha256:1cf3f369d5cc2e0406b9c3b8cf9f782e4379c9f8055376664a7cb9ea43824625
+    container_name: submify-nginx
+    hostname: submify-nginx
+    restart: unless-stopped
+    ports:
+      - target: 2512
+        published: "2512"
+        protocol: tcp
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      - api
+      - web
+    networks:
+      - submify
+networks:
+  submify:
+    driver: bridge
+
+x-casaos:
+  id: com.nodedr.submify
+  main: nginx
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/com.nodedr.submify/assets/icon.png
+  title:
+    en_US: Submify
+  index: /
+  scheme: http
+  port_map: "2512"
+  version: "0.5.1"

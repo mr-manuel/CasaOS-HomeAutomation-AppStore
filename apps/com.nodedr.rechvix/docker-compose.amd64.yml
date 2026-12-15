@@ -1,0 +1,169 @@
+name: rechvix
+
+services:
+  # Secrets (POSTGRES_PASSWORD, BILLING_APP_PASSWORD, AEAD_ENCRYPTION_KEY)
+  # are generated here on first boot into /DATA/AppData/$AppID/secrets
+  # instead of asked for at install — CasaOS doesn't reliably deliver typed
+  # install-time env values. Back this up with the database volume; losing
+  # it orphans both.
+  #
+  # Every dynamic value below is read via `$(sed ... /secrets/env)`, never
+  # a bare `$VAR` — CasaOS's compose interpolation runs a different number
+  # of passes for `install` vs `apply`, and `$(...)` is the one form both
+  # leave alone.
+  postgres:
+    image: postgres:18@sha256:32f5fdbf4d27ebe0d4552313126a593400f40b21bff207e43617b2305838bce3
+    container_name: rechvix-postgres
+    hostname: rechvix-postgres
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 022
+        mkdir -p /secrets
+        if [ ! -s /secrets/env ]; then
+          {
+            echo "POSTGRES_PASSWORD=$$(head -c48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c24)"
+            echo "BILLING_APP_PASSWORD=$$(head -c48 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c24)"
+            echo "AEAD_ENCRYPTION_KEY=$$(head -c32 /dev/urandom | base64)"
+          } > /secrets/.env.new
+          chmod 644 /secrets/.env.new
+          mv /secrets/.env.new /secrets/env
+        fi
+        mkdir -p /docker-entrypoint-initdb.d
+        cat > /docker-entrypoint-initdb.d/01-create-runtime-role.sql <<SQL
+        SELECT 'CREATE ROLE billing_app LOGIN PASSWORD ''$$(sed -n 's/^BILLING_APP_PASSWORD=//p' /secrets/env)'''
+        WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'billing_app')
+        \gexec
+        SQL
+        export POSTGRES_PASSWORD="$$(sed -n 's/^POSTGRES_PASSWORD=//p' /secrets/env)"
+        exec docker-entrypoint.sh postgres
+    environment:
+      POSTGRES_DB: billing
+      POSTGRES_USER: billing_migrator
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billing_migrator -d billing"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - rechvix
+  migrate:
+    image: ghcr.io/raktim94/rechvix-server:0.23.2@sha256:9bf6ae3c6ee0052f302751d288f3a7a4b4b7ee5694d2f537a23c0a929482eaca
+    container_name: rechvix-migrate
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        test -s /secrets/env
+        export DATABASE_DSN="postgres://billing_migrator:$$(sed -n 's/^POSTGRES_PASSWORD=//p' /secrets/env)@rechvix-postgres:5432/billing?sslmode=disable"
+        exec /app/server -migrate
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    networks:
+      - rechvix
+
+  app:
+    image: ghcr.io/raktim94/rechvix-server:0.23.2@sha256:9bf6ae3c6ee0052f302751d288f3a7a4b4b7ee5694d2f537a23c0a929482eaca
+    container_name: rechvix-app
+    hostname: rechvix-app
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        test -s /secrets/env
+        export DATABASE_DSN="postgres://billing_app:$$(sed -n 's/^BILLING_APP_PASSWORD=//p' /secrets/env)@rechvix-postgres:5432/billing?sslmode=disable"
+        # billing_migrator (RLS-bypassing), NOT billing_app — see
+        # deploy/compose/docker-compose.yml's identical line for why
+        # backup/restore needs this and reuses the same role the migrate
+        # service above connects as.
+        export BACKUP_DATABASE_DSN="postgres://billing_migrator:$$(sed -n 's/^POSTGRES_PASSWORD=//p' /secrets/env)@rechvix-postgres:5432/billing?sslmode=disable"
+        export AEAD_ENCRYPTION_KEY="$$(sed -n 's/^AEAD_ENCRYPTION_KEY=//p' /secrets/env)"
+        exec /app/server
+    environment:
+      HTTP_PORT: "8080"
+      DATABASE_AUTO_MIGRATE: "false"
+      SESSION_COOKIE_SECURE: "false"
+      ENABLE_BOOTSTRAP: "true"
+      PUBLIC_BASE_URL: ""
+      SMTP_HOST: ""
+      SMTP_PORT: "587"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: ""
+      SMTP_TLS: "starttls"
+      VERIFACTU_PRODUCER_ID: ""
+    ports:
+      - target: 8080
+        published: "8090"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    networks:
+      - rechvix
+  worker:
+    image: ghcr.io/raktim94/rechvix-worker:0.23.2@sha256:a30bf77ae7af7fff745001576ec94b7d6b1f05c1f77683cb6bcb210c8c08b59b
+    container_name: rechvix-worker
+    hostname: rechvix-worker
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        test -s /secrets/env
+        export DATABASE_DSN="postgres://billing_app:$$(sed -n 's/^BILLING_APP_PASSWORD=//p' /secrets/env)@rechvix-postgres:5432/billing?sslmode=disable"
+        export AEAD_ENCRYPTION_KEY="$$(sed -n 's/^AEAD_ENCRYPTION_KEY=//p' /secrets/env)"
+        exec /app/worker
+    environment:
+      EINVOICE_PROVIDER: "mock"
+      PUBLIC_BASE_URL: ""
+      SMTP_HOST: ""
+      SMTP_PORT: "587"
+      SMTP_USERNAME: ""
+      SMTP_PASSWORD: ""
+      SMTP_FROM: ""
+      SMTP_TLS: "starttls"
+      VERIFACTU_PRODUCER_ID: ""
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /secrets
+    networks:
+      - rechvix
+networks:
+  rechvix:
+    driver: bridge
+
+x-casaos:
+  id: com.nodedr.rechvix
+  main: app
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/com.nodedr.rechvix/assets/icon.png
+  title:
+    en_US: rechvix
+  index: /
+  scheme: http
+  port_map: "8090"
+  version: "0.23.2"

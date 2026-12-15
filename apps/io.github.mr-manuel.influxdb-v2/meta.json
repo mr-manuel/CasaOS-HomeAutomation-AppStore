@@ -1,0 +1,36 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "Developer",
+  "description": "Visit [Influx Data](https://www.influxdata.com/influxdb/) for more details. Check the [documentation](https://docs.influxdata.com/influxdb/v2.7/) for further settings.\n\n🚨 Note: This app will always stay on the latest version of 2.x. If you want to upgrade always to the latest version install `InfluxDB` instead.\n",
+  "developer": "Influx Data",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-3.webp",
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-4.webp",
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-5.webp",
+    "/apps/io.github.mr-manuel.influxdb-v2/assets/screenshot-6.webp"
+  ],
+  "tagline": "Manage all types of time series data in a single, purpose-built database.\n",
+  "thumbnail": "/apps/io.github.mr-manuel.influxdb-v2/assets/icon.webp",
+  "tips": {
+    "before_install": "The database will be reachable at port `8092`.\n\n[Website](https://www.influxdata.com/influxdb/) &bull; [Documentation](https://docs.influxdata.com/influxdb/v2.7/)\n"
+  },
+  "title": "InfluxDB v2",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.influxdb-v2",
+  "version": "2.7.12",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 157245044,
+    "arm64": 151634281
+  }
+}

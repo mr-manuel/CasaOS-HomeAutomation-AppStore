@@ -1,0 +1,52 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: mosquitto
+services:
+  mosquitto:
+    container_name: mosquitto
+    command: >
+      sh -c '
+        if [ ! -f "/mosquitto/config/mosquitto.conf" ]; then
+          echo -n "No config file found. Create one... "
+          {
+            echo "# config generated on $(date +%Y.%m.%d\ %H:%M:%S)"
+            echo "allow_anonymous true"
+            echo "listener 1883"
+            echo "persistence true"
+            echo "persistence_location /mosquitto/data/"
+            echo "log_dest file /mosquitto/log/mosquitto.log"
+          } > /mosquitto/config/mosquitto.conf
+          if [ $? -eq 0 ]; then
+            echo "done."
+          else
+            echo "error."
+            exit 1
+          fi
+        fi
+        echo "Starting Mosquitto"
+        /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf'
+    image: eclipse-mosquitto:2
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 1883
+        published: "1883"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/mosquitto/config
+        target: /mosquitto/config
+      - type: bind
+        source: /DATA/AppData/mosquitto/data
+        target: /mosquitto/data
+x-casaos:
+  id: io.github.mr-manuel.mosquitto
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.mosquitto/assets/icon.png
+  index: /
+  main: mosquitto
+  port_map: "1883"
+  title:
+    en_US: Mosquitto
+  version: "2.1.4"

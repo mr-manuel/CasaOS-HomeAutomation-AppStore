@@ -1,0 +1,58 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: hawser
+services:
+  hawser:
+    container_name: hawser
+    image: ghcr.io/finsys/hawser:0.2.54@sha256:050ac29a8df61f4f8553afdb5e46d060d9a0ccb2d13f240ad3c053bed22984da
+    # Hawser refuses to start in Standard mode without a token. If TOKEN is
+    # empty, generate a random token on first start and keep it in
+    # /DATA/AppData/hawser/config/token, so it survives updates.
+    # TOKEN is read with $$(printenv TOKEN), not $$TOKEN: CasaOS/ZimaOS
+    # interpolate the compose file twice, which empties plain $$VAR references.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -z "$$(printenv TOKEN)" ]; then
+          if [ ! -s /config/token ]; then
+            echo "No TOKEN set. Generating /DATA/AppData/hawser/config/token"
+            mkdir -p /config
+            (umask 077 && head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /config/token)
+          fi
+          export TOKEN_FILE=/config/token
+        fi
+        exec /usr/local/bin/hawser
+    environment:
+      TOKEN: ""
+      DOCKHAND_SERVER_URL: ""
+      AGENT_NAME: ""
+      # The stacks folder is mounted at the same path as on the host, so stacks
+      # with relative bind mounts (e.g. ./config.yml) resolve correctly.
+      STACKS_DIR: /DATA/AppData/hawser/stacks
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 2376
+        published: "2376"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/hawser/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/hawser/stacks
+        target: /DATA/AppData/hawser/stacks
+x-casaos:
+  id: io.github.mr-manuel.hawser
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.hawser/assets/icon.png
+  index: /_hawser/health
+  main: hawser
+  port_map: "2376"
+  title:
+    en_US: Hawser
+  version: "0.2.54"

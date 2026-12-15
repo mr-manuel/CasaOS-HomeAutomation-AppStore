@@ -1,0 +1,35 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "mr-manuel",
+  "category": "Networking",
+  "description": "Traefik allows you to access multiple containers on the same IP via port HTTP/HTTP and hostnames. Since Traefik reads the Docker containers it automatically searches for an open port and makes it available.\n\nBy default Traefik will use port `81` for `HTTP`, port `443` for `HTTPS` and port `8080` for the dashboard. If you want to use port `80` for `HTTP`, then you have first to change the WebUI port of CasaOS first under the settings in the top left menu. After deploying the container you can change the port mapping from `81` to `80`.\n\nVisit [Traefik Labs](https://traefik.io) for more details. Check the [documentation](https://doc.traefik.io/traefik/v3.10) for further settings.\n\n🚨 Note: This app will always stay on the latest version of 2.x. If you want to upgrade always to the latest version install `Traefik` instead.\n",
+  "developer": "Traefik Labs",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.traefik-v3/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.traefik-v3/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.traefik-v3/assets/screenshot-3.webp"
+  ],
+  "tagline": "Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.\n",
+  "thumbnail": "/apps/io.github.mr-manuel.traefik-v3/assets/icon.webp",
+  "tips": {
+    "before_install": "By default Traefik will use port `81` for `HTTP`, port `443` for `HTTPS` and port `8080` for the dashboard. If you want to use port `80` for `HTTP`, then you have first to change the WebUI port of CasaOS first under the settings in the top left menu. After deploying the container you can change the port mapping from `81` to `80`.\n\n[Website](https://traefik.io) &bull; [Documentation](https://doc.traefik.io/traefik/v3.0)\n"
+  },
+  "title": "Traefik v3",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.traefik-v3",
+  "version": "3.1.7",
+  "categories": [
+    "networking"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 50050203,
+    "arm": 46813438,
+    "arm64": 47138127
+  }
+}

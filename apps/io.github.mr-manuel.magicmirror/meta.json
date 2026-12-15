@@ -1,0 +1,33 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "mr-manuel",
+  "category": "Home",
+  "description": "Visit [MagicMirror²](https://magicmirror.builders) for more details. Check the [documentation](https://docs.magicmirror.builders) for further settings.\n\nThis app runs MagicMirror² in server-only mode: open it in any browser (for example a tablet or a Raspberry Pi in kiosk mode behind a mirror) to display it.\n",
+  "developer": "MagicMirrorOrg (image by Karsten Hassel)",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "MagicMirror² is an open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.magicmirror/assets/screenshot-1.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.magicmirror/assets/icon.webp",
+  "tips": {
+    "before_install": "MagicMirror² will be reachable at port `8085`.\n\nOn first start a default `config.js` is created in `/DATA/AppData/magicmirror/config`. It allows access from all IP addresses (`ipWhitelist: []`), so only use it on a trusted network. Restart the app after editing `config.js`.\n\nThird-party modules go to `/DATA/AppData/magicmirror/modules`.\n\n[Website](https://magicmirror.builders) &bull; [Documentation](https://docs.magicmirror.builders) &bull; [Docker image](https://khassel.gitlab.io/magicmirror/)\n"
+  },
+  "title": "MagicMirror²",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.magicmirror",
+  "version": "2.38.0",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 115090258,
+    "arm": 460426615,
+    "arm64": 114216927
+  }
+}
