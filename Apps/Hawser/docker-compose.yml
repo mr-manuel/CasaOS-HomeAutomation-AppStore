@@ -1,0 +1,121 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: hawser
+services:
+  hawser:
+    container_name: hawser
+    image: ghcr.io/finsys/hawser:0.2.54
+    # Hawser refuses to start in Standard mode without a token. If TOKEN is
+    # empty, generate a random token on first start and keep it in
+    # /DATA/AppData/hawser/config/token, so it survives updates.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ -z "$$TOKEN" ]; then
+          if [ ! -s /config/token ]; then
+            echo "No TOKEN set. Generating /DATA/AppData/hawser/config/token"
+            mkdir -p /config
+            (umask 077 && head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n' > /config/token)
+          fi
+          export TOKEN_FILE=/config/token
+        fi
+        exec /usr/local/bin/hawser
+    environment:
+      TOKEN: ""
+      DOCKHAND_SERVER_URL: ""
+      AGENT_NAME: ""
+      # The stacks folder is mounted at the same path as on the host, so stacks
+      # with relative bind mounts (e.g. ./config.yml) resolve correctly.
+      STACKS_DIR: /DATA/AppData/hawser/stacks
+    labels:
+      icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/icon.png
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 2376
+        published: "2376"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/hawser/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/hawser/stacks
+        target: /DATA/AppData/hawser/stacks
+    x-casaos:
+      envs:
+        - container: TOKEN
+          description:
+            en_US: Optional. Empty generates a random token in /DATA/AppData/hawser/config/token. In Edge mode enter the token shown by Dockhand.
+        - container: DOCKHAND_SERVER_URL
+          description:
+            en_US: Optional. Set to wss://your-dockhand/api/hawser/connect to use Edge mode (the agent connects to Dockhand). Empty uses Standard mode (Dockhand connects to port 2376).
+        - container: AGENT_NAME
+          description:
+            en_US: Optional name shown in Dockhand.
+        - container: STACKS_DIR
+          description:
+            en_US: Stacks folder inside the container. Keep it equal to the host path of the stacks volume.
+      ports:
+        - container: "2376"
+          description:
+            en_US: Agent API (Standard mode)
+      volumes:
+        - container: /var/run/docker.sock
+          description:
+            en_US: Docker socket, used to manage this Docker host.
+        - container: /config
+          description:
+            en_US: Contains the generated token.
+        - container: /DATA/AppData/hawser/stacks
+          description:
+            en_US: Contains the Compose stacks deployed by Dockhand.
+x-casaos:
+  id: io.github.mr-manuel.hawser
+  architectures:
+    - amd64
+    - arm64
+    - arm
+  author: mr-manuel
+  category: Developer
+  description:
+    en_US: |
+      Visit [Hawser](https://github.com/Finsys/hawser) for more details. Check the [Dockhand documentation](https://dockhand.pro/manual) for further settings.
+
+      Hawser is a lightweight agent that lets a Dockhand server manage this Docker host. It supports two modes:
+
+      - **Standard mode** (default): Dockhand connects to this host on port `2376`. Ideal for a LAN or homelab.
+      - **Edge mode**: the agent connects out to Dockhand over a WebSocket. Ideal behind NAT or with a dynamic IP.
+  developer: Finsys
+  icon: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/icon.png
+  index: /_hawser/health
+  main: hawser
+  port_map: "2376"
+  project_url: https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore
+  store_app_id: hawser
+  tagline:
+    en_US: |
+      Hawser is the remote Docker agent for Dockhand: manage this Docker host from your Dockhand server.
+  thumbnail: https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/icon.png
+  tips:
+    before_install:
+      en_US: |
+        Standard mode (default): the agent listens on port `2376`. If you leave `TOKEN` empty, a random token is generated on first start in `/DATA/AppData/hawser/config/token`. In Dockhand, go to Settings > Environments and add an environment with the connection type "Hawser Standard", this host's address, port `2376` and that token.
+
+        In both modes, set the environment's "Remote stack path" in Dockhand to `/DATA/AppData/hawser/stacks`, where this agent keeps its stacks. Dockhand assumes `/data/stacks` otherwise.
+
+        Edge mode: in Dockhand, go to Settings > Environments, add an environment with the connection type "Hawser Edge" and click Generate Token (it is shown only once). Then set `TOKEN` here to that token and `DOCKHAND_SERVER_URL` to `wss://your-dockhand/api/hawser/connect`.
+
+        The agent has full control over Docker on this host. Only expose port `2376` on a trusted network.
+
+        [Website](https://github.com/Finsys/hawser) &bull; [Documentation](https://dockhand.pro/manual)
+  title:
+    en_US: Hawser
+  version: "0.2.54"
+  website: https://dockhand.pro
+  repo: https://github.com/Finsys/hawser
+  docs: https://dockhand.pro/manual

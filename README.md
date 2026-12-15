@@ -96,6 +96,8 @@ https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/st
 | 20 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Rechvix/icon.png" width="32"/><br>[Rechvix](https://github.com/Raktim94/rechvix) | 0.23.2 | Self-hosted invoicing, CRM, stock and accounts with tax workpapers for India, Spain, the UK and the US. |
 | 21 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Submify/icon.png" width="32"/><br>[Submify](https://submify.nodedr.com/) | 0.5.1 | Self-hosted, API-first form-submission and file-upload backend. |
 | 22 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Zulivio/icon.png" width="32"/><br>[Zulivio](https://zulivio.nodedr.com/) | 1.12.1 | Open-source CRM and workforce operations: employees, assignments, attendance and reporting. |
+| 23 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Dockhand/icon.png" width="32"/><br>[Dockhand](https://dockhand.pro) | 1.0.61 | A modern Docker management UI with Compose stacks, Git deployments and multi-host support through the Hawser agent. |
+| 24 | <img src="https://raw.githubusercontent.com/mr-manuel/CasaOS-HomeAutomation-AppStore/latest/Apps/Hawser/icon.png" width="32"/><br>[Hawser](https://github.com/Finsys/hawser) | 0.2.54 | The remote Docker agent for Dockhand: manage this Docker host from your Dockhand server, in Standard or Edge mode. |
 
 
 ## 💡 Frequently Asked Questions
