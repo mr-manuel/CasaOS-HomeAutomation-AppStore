@@ -1,41 +1,40 @@
 name: Recreate latest release
 
+# Moves the "latest" tag and release to the newest commit on master. Its source
+# archive is the v1 store zip used by CasaOS:
+# https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore/archive/refs/tags/latest.zip
+
 on:
   push:
     branches:
       - master
 
+permissions:
+  contents: write
+
+concurrency:
+  group: recreate-latest-release
+  cancel-in-progress: false
+
 jobs:
   recreate-latest-release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
     steps:
-
-      - name: Checkout code
-        uses: actions/checkout@master
-
       - name: Delete latest tag and release
-        uses: dev-drprasad/delete-tag-and-release@v1.0 # PRERELEASE is v1.0 and can also be used to test and give us feedback
-        with:
-          tag_name: latest
-          github_token: ${{ secrets.GITHUB_TOKEN }} # (required) a GitHub token with write access to the repo that needs to be modified
-#          delete_release: true #(optional) default: true
-#          repo: <owner>/<repoName> #(optional) target repository. default: repo running this action
+        run: |
+          if gh release view latest > /dev/null 2>&1; then
+            gh release delete latest --cleanup-tag --yes
+          fi
+          # Remove a leftover tag without a release
+          gh api -X DELETE "repos/${GH_REPO}/git/refs/tags/latest" > /dev/null 2>&1 || true
 
       - name: Create latest tag and release
-        id: create_release
-        uses: avakar/tag-and-release@v1
-        with:
-          tag_name: latest
-          release_name: latest
-          body: "Always up to date version"
-#          draft: false # does not work
-          prerelease: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Publish release
-        uses: eregon/publish-release@v1
-        with:
-          release_id: ${{ steps.create_release.outputs.id }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create latest \
+            --target "${GITHUB_SHA}" \
+            --title latest \
+            --notes "Always up to date version" \
+            --latest

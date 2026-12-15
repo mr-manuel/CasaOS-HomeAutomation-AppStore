@@ -34,10 +34,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Restore image size cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .cache/build_appstore/image-size-cache.json
           key: build-appstore-size-cache-${{ github.run_id }}
@@ -57,7 +57,7 @@ jobs:
 
       - name: Save image size cache
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .cache/build_appstore/image-size-cache.json
           key: build-appstore-size-cache-${{ github.run_id }}
@@ -82,7 +82,7 @@ jobs:
 
       - name: Upload build report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: build-v2-report
           path: out/build-v2-report.json
