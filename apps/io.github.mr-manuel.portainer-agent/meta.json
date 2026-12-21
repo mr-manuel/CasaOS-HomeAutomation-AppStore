@@ -1,0 +1,35 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "mr-manuel",
+  "category": "Developer",
+  "description": "Check the [documentation](https://docs.portainer.io/admin/environments/add/docker/agent) for further settings.\n",
+  "developer": "Portainer",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "The Portainer Agent container is used by Portainer to communicate with the Portainer Server instance and provide access to the node's resources.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.portainer-agent/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.portainer-agent/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.portainer-agent/assets/screenshot-3.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.portainer-agent/assets/icon.webp",
+  "tips": {
+    "before_install": "The agent will be reachable at port `9001`.\n\n[Website](https://portainer.io) &bull; [Documentation](https://docs.portainer.io/admin/environments/add/docker/agent)\n"
+  },
+  "title": "Portainer-Agent",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.portainer-agent",
+  "version": "2.45.5",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 46635699,
+    "arm": 43595132,
+    "arm64": 41553942
+  }
+}

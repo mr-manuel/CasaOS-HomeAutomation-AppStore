@@ -1,0 +1,32 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "NodeDR Infotech Private Limited",
+  "developer": "Raktim94",
+  "category": "Finance",
+  "thumbnail": "/apps/com.nodedr.rechvix/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.nodedr.rechvix/assets/screenshot-1.webp",
+    "/apps/com.nodedr.rechvix/assets/screenshot-2.webp",
+    "/apps/com.nodedr.rechvix/assets/screenshot-3.webp"
+  ],
+  "tagline": "Self-hosted invoicing, CRM, stock and accounts with tax workpapers for India, Spain, the UK and the US — no subscription",
+  "description": "Open-source business software that connects invoicing, CRM,\nmulti-warehouse stock, purchasing and double-entry accounting.\nMulti-company and multi-branch, with tax calculations and accountant\nworkpapers for India (GST), Spain, the UK, the EU and US states.\nSelf-hosted on your own hardware — no subscription, no mandatory\ncloud dependency, no data leaving your server for core operation.\n\nDouble-entry accounting, perpetual multi-warehouse inventory, GST\ninvoicing with CGST/SGST/IGST breakdown, and a free e-Way Bill\nworkflow that never requires a paid government API. AGPL-3.0\nlicensed, same as this project's sibling, nodedr-pos.\n\nShips with a full web UI (dashboard, sales, purchases, inventory,\ncontacts, accounting, GST/tax, reports, settings) — `apps/server`\nserves it directly, no separate frontend container needed.\n",
+  "tips": {
+    "before_install": "No setup needed before installing — database passwords and the\nencryption key are generated automatically on first start.\n\nYour data persists at `/DATA/AppData/rechvix/postgres` and\n`/DATA/AppData/rechvix/secrets`, following CasaOS/ZimaOS's\nstandard backup/restore convention. Back up both together.\n\nFirst run: open the app and go to /setup to create your business\n(organisation, first branch/warehouse, and owner login).\n"
+  },
+  "title": "rechvix",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "com.nodedr.rechvix",
+  "version": "0.23.2",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 301369524,
+    "arm64": 297549383
+  }
+}

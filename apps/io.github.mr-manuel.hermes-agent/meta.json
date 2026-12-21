@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "AI",
+  "description": "Visit [Hermes Agent](https://github.com/NousResearch/hermes-agent) for more details. Check the [documentation](https://hermesagent.com/docs/user-guide/docker) for further settings.\n\nA self-hosted AI agent by Nous Research with persistent memory, skills, scheduled tasks and messaging gateways (Telegram, Discord, Slack, WhatsApp and more). It works with many LLM providers, including local models.\n",
+  "developer": "Nous Research",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "Hermes Agent is a self-hosted AI agent that remembers, learns skills and works for you through a web app and your chat apps.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.hermes-agent/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.hermes-agent/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.hermes-agent/assets/screenshot-3.webp",
+    "/apps/io.github.mr-manuel.hermes-agent/assets/screenshot-4.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.hermes-agent/assets/icon.webp",
+  "tips": {
+    "before_install": "The Hermes Webapp will be reachable at port `9120`.\n\nSign in with the user `admin`. The password is generated on first start: it is the value of `HERMES_DASHBOARD_BASIC_AUTH_PASSWORD` in `/DATA/AppData/hermes-agent/data/.env`.\n\nBefore the agent can answer, add an LLM provider: put its API key in that `.env` file, or run `hermes setup` in the app's terminal, then restart the app.\n\nThe agent can run commands and holds your API keys. Use it only on a trusted LAN or VPN and do not expose port `9120` to the internet.\n\n[Website](https://github.com/NousResearch/hermes-agent) &bull; [Documentation](https://hermesagent.com/docs/user-guide/docker)\n"
+  },
+  "title": "Hermes Agent",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.hermes-agent",
+  "version": "1.0.4",
+  "categories": [
+    "ai"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1175104791,
+    "arm64": 1134728138
+  }
+}

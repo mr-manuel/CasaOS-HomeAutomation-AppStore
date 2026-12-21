@@ -1,0 +1,38 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "NodeDR Infotech Private Limited",
+  "developer": "Raktim94",
+  "category": "Finance",
+  "thumbnail": "/apps/com.nodedr.pos/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.nodedr.pos/assets/screenshot-1.webp",
+    "/apps/com.nodedr.pos/assets/screenshot-2.webp",
+    "/apps/com.nodedr.pos/assets/screenshot-3.webp"
+  ],
+  "tagline": "Offline-first point of sale and inventory for small retail shops",
+  "description": "NodeDR POS is a free, open-source, offline-first Point of Sale and\ninventory management system for small retail shops. No subscription,\nno internet connection required, no data ever leaving your home\nserver — it's built to run on your own hardware and stay there.\n\nScan a barcode (with a USB scanner or straight from a phone/tablet\ncamera) to sell it, press Enter to check out, and print or download\nthe receipt with one click. GST-inclusive pricing with CGST/SGST\nbreakdown, per-product standing discounts, a loyalty points program,\ncustomer dues (\"udhaar\"), and full returns/exchanges with store\ncredit are all built in.\n\nAccess it from any device on your home network at\n`http://<your-server>:1994` — the counter machine itself, or any\ntablet/phone you use as a second till.\n",
+  "tips": {
+    "before_install": "Your data (the SQLite database) persists at\n`/DATA/AppData/nodedr-pos/data`, following CasaOS/ZimaOS's standard\nbackup/restore convention.\n\nOn first launch you'll create an admin account and set up your shop\n— no manual configuration needed.\n\nOptional: for direct-USB thermal receipt printing, plug the printer\ninto the box before or after install — it's detected automatically\nvia the bundled `/dev/bus/usb` passthrough. No printer? Receipts\nstill print fine via the browser dialog or download as PDF.\n"
+  },
+  "update_at": "2026-11-22",
+  "website": "https://www.nodedr.com",
+  "repo": "https://github.com/Raktim94/nodedr-pos",
+  "support": "https://github.com/Raktim94/nodedr-pos/issues",
+  "docs": "https://github.com/Raktim94/nodedr-pos#readme",
+  "title": "NodeDR POS",
+  "release_note": "1.7.0 (2026-11-22):\n- Security: signing in is now limited per account as well as per address;\n  changing or resetting a password signs that account out everywhere else;\n  a disabled account stays signed out even if re-enabled; staff without the\n  Reports or Inventory right no longer see what stock cost you; returns,\n  VERI*FACTU settings/certificate and exchange rates ask for your password;\n  repeated lines on one bill, return or purchase receipt can no longer slip\n  past stock and quantity checks; CSV exports cannot carry spreadsheet\n  formulas; Excel imports refuse oversized files.\n- Updated libraries with known vulnerabilities (Next.js, node-forge, hono and others).\n- New: English and Spanish interface with a language switch.\n- Fixed physical barcode scanners at POS Checkout.\n- A card-terminal payment can pay for only one bill.\n- Set TRUST_PROXY_HOPS if you put Caddy or a tunnel in front (see the README).\n\n1.6.2 (2026-10-24):\n- Security update: zod 4.6.6 (fixes a memory-exhaustion advisory). No behaviour changes.\n\n1.6.1 (2026-10-22):\n- VERI*FACTU now works only for shops in Spain (euro shops): it is hidden and never\n  records for any other currency.\n\n1.6.0 (2026-10-22):\n- New: Spain VERI*FACTU (Settings > VERI*FACTU). Every sale becomes a\n  simplified invoice in a tamper-evident chain, returns become corrective\n  invoices, receipts print the AEAT QR code, and records can be reported to\n  the tax agency with your own certificate. Implemented, not certified: it\n  has not been run against the live AEAT portal and no Declaracion\n  Responsable has been issued. Off by default; nothing changes elsewhere.\n\n1.5.1 (2026-10-08):\n- Scanning an unknown barcode in Inventory now looks it up online and\n  opens the form pre-filled (falls back to a blank form if offline).\n- Online data is validated (barcode check digit, junk names, wrong-code\n  records) with warnings, and \"Check online\" in the product form lets you\n  replace the name, category or photo of an existing product.\n\n1.5.0 (2026-10-08):\n- New: find products online by name or barcode and add them after review;\n  product photos; edit/delete suppliers and create purchase orders by hand.\n- New: customer display on any phone/tablet/second screen over the LAN,\n  with the UPI payment QR, plus a payment-confirmation sound.\n- Online orders: orders already paid on the website are handed over without\n  a POS bill; pay-at-pickup orders are billed at hand-over. Developer guide\n  for connecting your own website through the API (docs/CUSTOM_STORE.md).\n\n1.4.0 (2026-10-07):\n- New: in-app updates. Settings > Updates shows when a new version is\n  available and updates NodeDR POS with one click.\n- Many more currencies (incl. Hong Kong dollar), online orders, IMEI &\n  warranty, purchasing, reports and more — see the project README.\n\n1.1.0 (2026-08-21):\n- Dashboard: new \"Total Due\" stat and a customers-with-due section for\n  quick collections follow-up.\n- Auth: fixed a stale-onboarding-state bug and added long-lived\n  sessions with step-up re-authentication for sensitive actions.\n- Fixed an accidental-close bug where dragging a text selection that\n  ended outside a dialog would close it.\n- API responses now sent with Cache-Control: no-store, so the browser\n  or a proxy in front of it never serves stale POS data.\n- Redesigned homepage with a real \"get started\" account-creation path\n  (previously a bare redirect).\n- Fixed camera barcode/QR scanning reliability: removed an overly\n  strict format restriction and improved focus/decode behavior.\n- Fixed the Settings tab getting stuck on \"Loading settings…\" forever.\n- Patched npm-audit-flagged dependency vulnerabilities.\n\n1.0.0 (2026-08-03):\nInitial CasaOS/ZimaOS release: offline-first POS and inventory\nmanagement, barcode/QR scanning (USB scanner or phone/tablet camera),\nGST-inclusive billing, loyalty points, customer dues, and returns with\nstore credit.",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "com.nodedr.pos",
+  "version": "1.7.0",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 199563601,
+    "arm64": 199272981
+  }
+}

@@ -1,0 +1,58 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: traefik-v3
+services:
+  traefik-v3:
+    container_name: traefik-v3
+    #command: --api.insecure=true --providers.docker
+    command: >
+      sh -c '
+        if [ ! -f "/etc/traefik/traefik.yml" ]; then
+          echo -n "No config file found. Downloading config from GitHub... "
+          wget -O /etc/traefik/traefik.yml https://raw.githubusercontent.com/traefik/traefik/v3.0/traefik.sample.yml
+          if [ $? -eq 0 ]; then
+            echo "done."
+          else
+            echo "error."
+            exit 1
+          fi
+          echo -n "Enabeling API... "
+          sed -i "s/#api:/api:/" /etc/traefik/traefik.yml
+          sed -i "s/#  insecure:/  insecure:/" /etc/traefik/traefik.yml
+          echo "done."
+          echo -n "Enabeling Docker... "
+          sed -i "s/#providers:/providers:/g" /etc/traefik/traefik.yml
+          sed -i "s/#  docker:/  docker:/g" /etc/traefik/traefik.yml
+          sed -i "s/^#    endpoint: tcp:\/\/.*/    endpoint: \"unix:\/\/\/var\/run\/docker.sock\"/g" /etc/traefik/traefik.yml
+          echo "done."
+        fi
+        traefik'
+    image: traefik:v3.1
+    network_mode: bridge
+    ports:
+      - target: 80
+        published: "81"
+        protocol: tcp
+      - target: 443
+        published: "443"
+        protocol: tcp
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /etc/traefik
+x-casaos:
+  id: io.github.mr-manuel.traefik-v3
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.traefik-v3/assets/icon.png
+  index: /dashboard/
+  main: traefik-v3
+  port_map: "8080"
+  title:
+    en_US: Traefik v3
+  version: "3.1.7"

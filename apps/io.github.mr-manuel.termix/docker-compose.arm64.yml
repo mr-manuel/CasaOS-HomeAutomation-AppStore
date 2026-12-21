@@ -1,0 +1,48 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: termix
+services:
+  termix:
+    container_name: termix
+    image: ghcr.io/termix-ssh/termix:26.12.1@sha256:17c7ab273f4d484912667eb4a21fe79fb9fbd4d73257ec32580688a89ae9faef
+    environment:
+      PORT: "8080"
+      PUID: "1000"
+      PGID: "1000"
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8093"
+        protocol: tcp
+    restart: unless-stopped
+    # The container starts as root only to hand /app/data to PUID/PGID, then
+    # runs as that user. These are the only capabilities that step needs
+    # (taken from the upstream docker-compose.yml).
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+      - KILL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/termix/data
+        target: /app/data
+x-casaos:
+  id: io.github.mr-manuel.termix
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.termix/assets/icon.png
+  index: /
+  main: termix
+  port_map: "8093"
+  title:
+    en_US: Termix
+  version: "26.12.1"

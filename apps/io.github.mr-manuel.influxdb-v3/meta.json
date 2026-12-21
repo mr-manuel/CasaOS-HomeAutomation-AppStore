@@ -1,0 +1,33 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "Developer",
+  "description": "Visit [Influx Data](https://www.influxdata.com/products/influxdb/) for more details. Check the [documentation](https://docs.influxdata.com/influxdb3/core/) for further settings.\n\nInfluxDB 3 Core is the open source edition of InfluxDB 3, optimized for recent data. It comes with InfluxDB 3 Explorer, a web interface to write and query data and to manage databases and tokens.\n\n🚨 Note: This app will always stay on the latest version of 3.x. InfluxDB 3 uses a new storage engine and new APIs. Data from InfluxDB v1 and v2 is not migrated automatically.\n",
+  "developer": "Influx Data",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.influxdb-v3/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.influxdb-v3/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.influxdb-v3/assets/screenshot-3.webp"
+  ],
+  "tagline": "Manage all types of time series data in a single, purpose-built database.\n",
+  "thumbnail": "/apps/io.github.mr-manuel.influxdb-v3/assets/icon.webp",
+  "tips": {
+    "before_install": "InfluxDB 3 Explorer will be reachable at port `8094` and is already connected to the database. The database API (for Telegraf, Home Assistant, Grafana and other clients) will be reachable at port `8181`.\n\nAn admin token is generated on first start: it is the value of `token` in `/DATA/AppData/influxdb-v3/config/admin-token.json`. Use it for clients, or create tokens with fewer rights in Explorer.\n\nOn x86 systems, InfluxDB 3 needs a CPU with the AVX2 and BMI2 instructions (x86-64-v3): Intel Core from the 4th generation (Haswell, 2013) or AMD from Excavator and Ryzen. Many older Celeron, Pentium and Atom CPUs lack them. In a virtual machine, set the CPU type to `host`. Without them, the database stops with exit code 132 (illegal instruction).\n\nExplorer has full admin access to the database without asking for a password. Use it only on a trusted LAN or VPN and do not expose port `8094` to the internet.\n\n[Website](https://www.influxdata.com/products/influxdb/) &bull; [Documentation](https://docs.influxdata.com/influxdb3/core/)\n"
+  },
+  "title": "InfluxDB v3",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.influxdb-v3",
+  "version": "3.12.3",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 206423456,
+    "arm64": 195575837
+  }
+}

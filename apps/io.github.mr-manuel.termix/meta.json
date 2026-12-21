@@ -1,0 +1,33 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "Developer",
+  "description": "Visit [Termix](https://github.com/Termix-SSH/Termix) for more details. Check the [documentation](https://docs.termix.site) for further settings.\n\nWeb-based SSH terminal, SFTP file manager, SSH tunnels, RDP/VNC/Telnet, server statistics, Docker management, snippets and credential management.\n",
+  "developer": "Termix-SSH",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "Termix is an open-source, self-hosted server management platform: a self-hosted alternative to Termius for SSH, remote desktop and server monitoring in one web interface.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.termix/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.termix/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.termix/assets/screenshot-3.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.termix/assets/icon.webp",
+  "tips": {
+    "before_install": "Termix will be reachable at port `8093`.\n\nOn first start, open the web interface to create the admin account. Termix stores SSH keys and passwords, so do not expose it directly to the internet.\n\nTo connect to this server itself, turn off \"Enable Status Checks\" in the host's settings. OpenSSH on the server briefly blocks Termix after each status check, so the connection fails with \"Connection lost before handshake\".\n\n[Website](https://github.com/Termix-SSH/Termix) &bull; [Documentation](https://docs.termix.site)\n"
+  },
+  "title": "Termix",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.termix",
+  "version": "26.12.1",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 224050003,
+    "arm64": 223295042
+  }
+}

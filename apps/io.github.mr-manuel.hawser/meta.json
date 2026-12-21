@@ -1,0 +1,38 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "mr-manuel",
+  "category": "Developer",
+  "description": "Visit [Hawser](https://github.com/Finsys/hawser) for more details. Check the [Dockhand documentation](https://dockhand.pro/manual) for further settings.\n\nHawser is a lightweight agent that lets a Dockhand server manage this Docker host. It supports two modes:\n\n- **Standard mode** (default): Dockhand connects to this host on port `2376`. Ideal for a LAN or homelab.\n- **Edge mode**: the agent connects out to Dockhand over a WebSocket. Ideal behind NAT or with a dynamic IP.\n",
+  "developer": "Finsys",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "Hawser is the remote Docker agent for Dockhand: manage this Docker host from your Dockhand server.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.hawser/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.hawser/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.hawser/assets/screenshot-3.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.hawser/assets/icon.webp",
+  "tips": {
+    "before_install": "Standard mode (default): the agent listens on port `2376`. If you leave `TOKEN` empty, a random token is generated on first start in `/DATA/AppData/hawser/config/token`. In Dockhand, go to Settings > Environments and add an environment with the connection type \"Hawser Standard\", this host's address, port `2376` and that token.\n\nIn both modes, set the environment's \"Remote stack path\" in Dockhand to `/DATA/AppData/hawser/stacks`, where this agent keeps its stacks. Dockhand assumes `/data/stacks` otherwise.\n\nEdge mode: in Dockhand, go to Settings > Environments, add an environment with the connection type \"Hawser Edge\" and click Generate Token (it is shown only once). Then set `TOKEN` here to that token and `DOCKHAND_SERVER_URL` to `wss://your-dockhand/api/hawser/connect`.\n\nThe agent has full control over Docker on this host. Only expose port `2376` on a trusted network.\n\n[Website](https://github.com/Finsys/hawser) &bull; [Documentation](https://dockhand.pro/manual)\n"
+  },
+  "website": "https://dockhand.pro",
+  "repo": "https://github.com/Finsys/hawser",
+  "docs": "https://dockhand.pro/manual",
+  "title": "Hawser",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.hawser",
+  "version": "0.2.54",
+  "categories": [
+    "developer"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 78789461,
+    "arm": 40306591,
+    "arm64": 72409136
+  }
+}

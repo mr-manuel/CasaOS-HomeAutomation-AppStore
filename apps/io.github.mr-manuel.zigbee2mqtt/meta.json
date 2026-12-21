@@ -1,0 +1,36 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "mr-manuel",
+  "category": "Home",
+  "description": "Visit [Zigbee2MQTT](https://www.zigbee2mqtt.io) for more details. Check the [documentation](https://www.zigbee2mqtt.io/guide/getting-started/) for further settings.\n",
+  "developer": "Koenkk (Koen Kanters)",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "tagline": "Zigbee2MQTT allows you to use your Zigbee devices without the vendor's bridge or gateway. It bridges events and allows you to control your Zigbee devices via MQTT. In this way you can integrate your Zigbee devices with whatever smart home infrastructure you are using.\n",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.zigbee2mqtt/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.zigbee2mqtt/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.zigbee2mqtt/assets/screenshot-3.webp",
+    "/apps/io.github.mr-manuel.zigbee2mqtt/assets/screenshot-4.webp"
+  ],
+  "thumbnail": "/apps/io.github.mr-manuel.zigbee2mqtt/assets/icon.webp",
+  "tips": {
+    "before_install": "Zigbee2MQTT will be reachable at port `8080`.\n\nOn first start (when no `configuration.yaml` exists yet) the web interface shows the onboarding page, where you select your Zigbee adapter and MQTT broker. The configuration is then saved to `/DATA/AppData/zigbee2mqtt/data/configuration.yaml`.\n\n[Website](https://www.zigbee2mqtt.io/) &bull; [Documentation](https://www.zigbee2mqtt.io/guide/getting-started/)\n"
+  },
+  "title": "Zigbee2MQTT",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.zigbee2mqtt",
+  "version": "2.14.4",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 47047855,
+    "arm": 44824775,
+    "arm64": 46750921
+  }
+}

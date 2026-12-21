@@ -1,0 +1,543 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-21T09:50:54Z",
+  "app_count": 25,
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "apps": [
+    {
+      "id": "com.nodedr.invoice",
+      "title": "Mavri",
+      "tagline": "Self-hosted invoicing, quotes and payments with an API and MCP server",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "NodeDR Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.invoice/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.nodedr.invoice/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.invoice/meta.json",
+      "content_hash": "c74494ee",
+      "version": "2.5.0"
+    },
+    {
+      "id": "com.nodedr.kinetirx",
+      "title": "KinetiRx",
+      "tagline": "Pharmacy & clinic management — POS, inventory, patients, and daily accounts in one app.",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Nodedr Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.kinetirx/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.kinetirx/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.kinetirx/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.kinetirx/meta.json",
+      "content_hash": "07b5ad47",
+      "version": "1.6.14"
+    },
+    {
+      "id": "com.nodedr.orderrestro",
+      "title": "Nodedr OrderRestro",
+      "tagline": "Offline-first restaurant management — POS, kitchen display, tables, and reservations",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "Nodedr Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.orderrestro/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.orderrestro/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.orderrestro/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.orderrestro/meta.json",
+      "content_hash": "151d01a1",
+      "version": "1.45.0"
+    },
+    {
+      "id": "com.nodedr.pos",
+      "title": "NodeDR POS",
+      "tagline": "Offline-first point of sale and inventory for small retail shops",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "NodeDR Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.pos/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.pos/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.pos/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.pos/meta.json",
+      "content_hash": "627274eb",
+      "version": "1.7.0"
+    },
+    {
+      "id": "com.nodedr.rechvix",
+      "title": "rechvix",
+      "tagline": "Self-hosted invoicing, CRM, stock and accounts with tax workpapers for India, Spain, the UK and the US — no subscription",
+      "category": "Finance",
+      "categories": [
+        "finance"
+      ],
+      "author": "NodeDR Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.rechvix/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.rechvix/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.rechvix/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.rechvix/meta.json",
+      "content_hash": "f00ba52a",
+      "version": "0.23.2"
+    },
+    {
+      "id": "com.nodedr.submify",
+      "title": "Submify",
+      "tagline": "Self-hosted, API-first form-submission and file-upload backend",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "NodeDR Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.submify/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.submify/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.submify/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.submify/meta.json",
+      "content_hash": "a9841c86",
+      "version": "0.5.1"
+    },
+    {
+      "id": "com.nodedr.zulivio",
+      "title": "Zulivio",
+      "tagline": "Open-source CRM and humane workforce operations — employees, assignments, attendance, and reporting",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "NodeDR Infotech Private Limited",
+      "developer": "Raktim94",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.nodedr.zulivio/assets/icon.png",
+      "thumbnail": "/apps/com.nodedr.zulivio/assets/thumbnail.webp",
+      "compose_url": "/apps/com.nodedr.zulivio/docker-compose.yml",
+      "meta_url": "/apps/com.nodedr.zulivio/meta.json",
+      "content_hash": "a05af7e3",
+      "version": "1.12.1"
+    },
+    {
+      "id": "io.github.mr-manuel.clipboard-bridge",
+      "title": "Clipboard Bridge",
+      "tagline": "Share your clipboard, photos and files across your home devices.\n",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "mr-manuel",
+      "developer": "Mattboxx",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.clipboard-bridge/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.clipboard-bridge/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.clipboard-bridge/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.clipboard-bridge/meta.json",
+      "content_hash": "0396cd8e",
+      "version": "1.0.11"
+    },
+    {
+      "id": "io.github.mr-manuel.dockhand",
+      "title": "Dockhand",
+      "tagline": "Dockhand is a modern Docker management UI with Compose stacks, Git deployments and multi-host support.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Finsys",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.dockhand/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.dockhand/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.dockhand/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.dockhand/meta.json",
+      "content_hash": "49ce0be9",
+      "version": "1.0.61"
+    },
+    {
+      "id": "io.github.mr-manuel.frigate",
+      "title": "Frigate NVR",
+      "tagline": "A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.\n",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "mr-manuel",
+      "developer": "Blake Blackshear",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.frigate/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.frigate/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.frigate/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.frigate/meta.json",
+      "content_hash": "603a849a",
+      "version": "0.18.4"
+    },
+    {
+      "id": "io.github.mr-manuel.hawser",
+      "title": "Hawser",
+      "tagline": "Hawser is the remote Docker agent for Dockhand: manage this Docker host from your Dockhand server.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Finsys",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.hawser/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.hawser/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.hawser/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.hawser/meta.json",
+      "content_hash": "07908407",
+      "version": "0.2.54"
+    },
+    {
+      "id": "io.github.mr-manuel.hermes-agent",
+      "title": "Hermes Agent",
+      "tagline": "Hermes Agent is a self-hosted AI agent that remembers, learns skills and works for you through a web app and your chat apps.\n",
+      "category": "AI",
+      "categories": [
+        "ai"
+      ],
+      "author": "mr-manuel",
+      "developer": "Nous Research",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.hermes-agent/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.hermes-agent/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.hermes-agent/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.hermes-agent/meta.json",
+      "content_hash": "67e8a882",
+      "version": "1.0.4"
+    },
+    {
+      "id": "io.github.mr-manuel.influxdb",
+      "title": "InfluxDB",
+      "tagline": "Manage all types of time series data in a single, purpose-built database.",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Influx Data",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.influxdb/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.influxdb/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.influxdb/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.influxdb/meta.json",
+      "content_hash": "fcd1dcf0",
+      "version": "2.10.3"
+    },
+    {
+      "id": "io.github.mr-manuel.influxdb-v1",
+      "title": "InfluxDB v1",
+      "tagline": "Manage all types of time series data in a single, purpose-built database.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Influx Data",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.influxdb-v1/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.influxdb-v1/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.influxdb-v1/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.influxdb-v1/meta.json",
+      "content_hash": "ff81e374",
+      "version": "1.8.10"
+    },
+    {
+      "id": "io.github.mr-manuel.influxdb-v2",
+      "title": "InfluxDB v2",
+      "tagline": "Manage all types of time series data in a single, purpose-built database.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Influx Data",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.influxdb-v2/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.influxdb-v2/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.influxdb-v2/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.influxdb-v2/meta.json",
+      "content_hash": "097ff3a1",
+      "version": "2.7.12"
+    },
+    {
+      "id": "io.github.mr-manuel.influxdb-v3",
+      "title": "InfluxDB v3",
+      "tagline": "Manage all types of time series data in a single, purpose-built database.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Influx Data",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.influxdb-v3/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.influxdb-v3/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.influxdb-v3/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.influxdb-v3/meta.json",
+      "content_hash": "55f6f18c",
+      "version": "3.12.3"
+    },
+    {
+      "id": "io.github.mr-manuel.magicmirror",
+      "title": "MagicMirror²",
+      "tagline": "MagicMirror² is an open source modular smart mirror platform. With a growing list of installable modules, it turns your hallway or bathroom mirror into your personal assistant.\n",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "mr-manuel",
+      "developer": "MagicMirrorOrg (image by Karsten Hassel)",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.magicmirror/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.magicmirror/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.magicmirror/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.magicmirror/meta.json",
+      "content_hash": "feaba850",
+      "version": "2.38.0"
+    },
+    {
+      "id": "io.github.mr-manuel.mosquitto",
+      "title": "Mosquitto",
+      "tagline": "Eclipse Mosquitto is an open source (EPL/EDL licensed) message broker that implements the MQTT protocol versions 5.0, 3.1.1 and 3.1. Mosquitto is lightweight and is suitable for use on all devices from low power single board computers to full servers.\n",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "mr-manuel",
+      "developer": "Eclipse Mosquitto",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.mosquitto/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.mosquitto/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.mosquitto/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.mosquitto/meta.json",
+      "content_hash": "c988e67a",
+      "version": "2.1.4"
+    },
+    {
+      "id": "io.github.mr-manuel.portainer-agent",
+      "title": "Portainer-Agent",
+      "tagline": "The Portainer Agent container is used by Portainer to communicate with the Portainer Server instance and provide access to the node's resources.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Portainer",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.portainer-agent/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.portainer-agent/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.portainer-agent/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.portainer-agent/meta.json",
+      "content_hash": "0cf14287",
+      "version": "2.45.5"
+    },
+    {
+      "id": "io.github.mr-manuel.termix",
+      "title": "Termix",
+      "tagline": "Termix is an open-source, self-hosted server management platform: a self-hosted alternative to Termius for SSH, remote desktop and server monitoring in one web interface.\n",
+      "category": "Developer",
+      "categories": [
+        "developer"
+      ],
+      "author": "mr-manuel",
+      "developer": "Termix-SSH",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/io.github.mr-manuel.termix/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.termix/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.termix/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.termix/meta.json",
+      "content_hash": "92949b7f",
+      "version": "26.12.1"
+    },
+    {
+      "id": "io.github.mr-manuel.traefik",
+      "title": "Traefik",
+      "tagline": "Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.\n",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "mr-manuel",
+      "developer": "Traefik Labs",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.traefik/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.traefik/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.traefik/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.traefik/meta.json",
+      "content_hash": "9d1c807b",
+      "version": "3.8.2"
+    },
+    {
+      "id": "io.github.mr-manuel.traefik-v1",
+      "title": "Traefik v1",
+      "tagline": "Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.\n",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "mr-manuel",
+      "developer": "Traefik Labs",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.traefik-v1/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.traefik-v1/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.traefik-v1/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.traefik-v1/meta.json",
+      "content_hash": "6ecf02af",
+      "version": "1.7.34"
+    },
+    {
+      "id": "io.github.mr-manuel.traefik-v2",
+      "title": "Traefik v2",
+      "tagline": "Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.\n",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "mr-manuel",
+      "developer": "Traefik Labs",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.traefik-v2/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.traefik-v2/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.traefik-v2/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.traefik-v2/meta.json",
+      "content_hash": "05539313",
+      "version": "2.11.66"
+    },
+    {
+      "id": "io.github.mr-manuel.traefik-v3",
+      "title": "Traefik v3",
+      "tagline": "Traefik is the leading open-source reverse proxy and load balancer for HTTP and TCP-based applications that is easy, dynamic and full-featured.\n",
+      "category": "Networking",
+      "categories": [
+        "networking"
+      ],
+      "author": "mr-manuel",
+      "developer": "Traefik Labs",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.traefik-v3/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.traefik-v3/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.traefik-v3/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.traefik-v3/meta.json",
+      "content_hash": "eaad8f3e",
+      "version": "3.1.7"
+    },
+    {
+      "id": "io.github.mr-manuel.zigbee2mqtt",
+      "title": "Zigbee2MQTT",
+      "tagline": "Zigbee2MQTT allows you to use your Zigbee devices without the vendor's bridge or gateway. It bridges events and allows you to control your Zigbee devices via MQTT. In this way you can integrate your Zigbee devices with whatever smart home infrastructure you are using.\n",
+      "category": "Home",
+      "categories": [
+        "home"
+      ],
+      "author": "mr-manuel",
+      "developer": "Koenkk (Koen Kanters)",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/io.github.mr-manuel.zigbee2mqtt/assets/icon.png",
+      "thumbnail": "/apps/io.github.mr-manuel.zigbee2mqtt/assets/icon.webp",
+      "compose_url": "/apps/io.github.mr-manuel.zigbee2mqtt/docker-compose.yml",
+      "meta_url": "/apps/io.github.mr-manuel.zigbee2mqtt/meta.json",
+      "content_hash": "f0392e33",
+      "version": "2.14.4"
+    }
+  ]
+}
