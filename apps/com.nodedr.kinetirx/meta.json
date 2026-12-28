@@ -1,0 +1,40 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "category": "Productivity",
+  "author": "Nodedr Infotech Private Limited",
+  "developer": "Raktim94",
+  "thumbnail": "/apps/com.nodedr.kinetirx/assets/thumbnail.webp",
+  "screenshot_link": [
+    "/apps/com.nodedr.kinetirx/assets/screenshot-1.webp",
+    "/apps/com.nodedr.kinetirx/assets/screenshot-2.webp",
+    "/apps/com.nodedr.kinetirx/assets/screenshot-3.webp",
+    "/apps/com.nodedr.kinetirx/assets/screenshot-4.webp",
+    "/apps/com.nodedr.kinetirx/assets/screenshot-5.webp"
+  ],
+  "tagline": "Pharmacy & clinic management — POS, inventory, patients, and daily accounts in one app.",
+  "description": "KinetiRx (Pharma Care Pro) is a self-hosted pharmacy and small-clinic management system: point-of-sale billing with GST invoicing, medicine inventory and distributor tracking, patient records and due-khata (credit ledger), OPD visit scheduling, daily sales/cash-drawer reconciliation, expense tracking, doctor outreach campaigns, and role-based employee accounts — all backed by your own Postgres database running on this device, with no third-party SaaS dependency for core operations. Optional Gemini AI integration adds purchase-bill OCR scanning and a clinical assistant when a Gemini API key is supplied.",
+  "tips": {
+    "before_install": "On first visit, create your admin account right in the app — no manual configuration needed. **Change the Postgres password and JWT secret below before using this for anything beyond a local trial** — neither is auto-generated. To use Settings -> S3 Offsite Backup, set BACKUP_ENCRYPTION_KEY below first (openssl rand -hex 32) — the S3 endpoint/bucket/keys themselves are entered later, from Settings."
+  },
+  "update_at": "2026-09-11",
+  "website": "https://kinetirx.nodedr.com",
+  "repo": "https://github.com/Raktim94/KinetiRx",
+  "support": "https://github.com/Raktim94/KinetiRx/issues",
+  "docs": "https://github.com/Raktim94/KinetiRx#readme",
+  "title": "KinetiRx",
+  "release_note": "1.6.14: Fixed the Due Khata \"Collect\" action recording a hardcoded stale date (2026-08-17) as the last transaction date on every collected payment instead of the actual date it was collected. Full history: https://github.com/Raktim94/KinetiRx/blob/main/CHANGELOG.md",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "com.nodedr.kinetirx",
+  "version": "1.6.14",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 172718272,
+    "arm64": 170770653
+  }
+}

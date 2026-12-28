@@ -1,0 +1,32 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "Productivity",
+  "description": "Visit [Clipboard Bridge](https://mattboxx.github.io/Clipboard-Bridge/) for more details. Check the [documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md) for further settings.\n\nShare text, photos and files between Windows, Android and Apple Shortcuts over a trusted LAN or private VPN. Includes a browser interface, persistent history, grouped files and optional isolated accounts.\n",
+  "developer": "Mattboxx",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.clipboard-bridge/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.clipboard-bridge/assets/screenshot-2.webp"
+  ],
+  "tagline": "Share your clipboard, photos and files across your home devices.\n",
+  "thumbnail": "/apps/io.github.mr-manuel.clipboard-bridge/assets/icon.webp",
+  "tips": {
+    "before_install": "Clipboard Bridge will be reachable at port `5088`.\n\nAuthentication is disabled by default: with empty settings the shared clipboard is open to everyone who can reach the port. The web password and the API token are separate protections. HTTP is not encrypted, so use it only on a trusted LAN or private VPN and do not expose port `5088` to the internet.\n\n[Website](https://mattboxx.github.io/Clipboard-Bridge/) &bull; [Documentation](https://github.com/Mattboxx/Clipboard-Bridge/blob/main/DOCKER.md)\n"
+  },
+  "title": "Clipboard Bridge",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.clipboard-bridge",
+  "version": "1.0.11",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 51497929,
+    "arm64": 51154385
+  }
+}

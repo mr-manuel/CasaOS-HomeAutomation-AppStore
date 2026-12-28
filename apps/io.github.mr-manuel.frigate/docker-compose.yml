@@ -1,0 +1,86 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: frigate
+services:
+  frigate:
+    container_name: frigate
+    entrypoint: >
+      bash -c '
+        if [ ! -f "/config/config.yml" ]; then
+          echo -n "No config file found. Create one... "
+          {
+            echo "# config generated on $(date +%Y.%m.%d\ %H:%M:%S)"
+            echo "mqtt:"
+            echo "  enabled: False"
+            echo ""
+            echo "cameras:"
+            echo "  sample_camera: # <------ Name the camera"
+            echo "    ffmpeg:"
+            echo "      inputs:"
+            echo "        - path: rtsp://192.168.255.10/stream # <----- The stream you want to use for detection"
+            echo "          roles:"
+            echo "            - detect"
+            echo "    detect:"
+            echo "      enabled: False # <---- disable detection until you have a working camera feed"
+            echo "      width: 1280 # <---- update for your camera resolution"
+            echo "      height: 720 # <---- update for your camera resolution"
+          } > /config/config.yml
+          if [ $? -eq 0 ]; then
+            echo "done."
+          else
+            echo "error."
+            exit 1
+          fi
+        fi
+        /init'
+    privileged: true # this may not be necessary for all setups
+    image: ghcr.io/blakeblackshear/frigate:stable
+    network_mode: bridge
+    ports:
+      - target: 5000
+        published: "5000"
+        protocol: tcp
+      - target: 8554
+        published: "8554"
+        protocol: tcp
+      - target: 8555
+        published: "8555"
+        protocol: tcp
+      - target: 8555
+        published: "8555"
+        protocol: udp
+    restart: unless-stopped
+    healthcheck:
+      test: curl --fail -s http://localhost:5000/ || exit 1
+      interval: 1m30s
+      timeout: 10s
+      retries: 3
+    shm_size: "64mb" # update for your cameras based on calculation
+    devices:
+      - /dev/bus/usb:/dev/bus/usb  # passes the USB Coral, needs to be modified for other versions
+      - /dev/apex_0:/dev/apex_0  # passes a PCIe Coral, follow driver instructions here https://coral.ai/docs/m2/get-started/#2a-on-linux
+      - /dev/dri/renderD128  # for intel hwaccel, needs to be updated for your hardware
+    volumes:
+      - type: bind
+        source: /etc/localtime
+        target: /etc/localtime
+        read_only: true
+      - type: bind
+        source: /DATA/AppData/$AppID/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/$AppID/media
+        target: /media/frigate
+#      - type: tmpfs # Optional: 1GB of memory, reduces SSD/SD Card wear
+#        target: /tmp/cache
+#        tmpfs:
+#          size: 1G
+x-casaos:
+  id: io.github.mr-manuel.frigate
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.frigate/assets/icon.png
+  index: /
+  main: frigate
+  port_map: "5000"
+  title:
+    en_US: Frigate NVR
+  version: "0.18.4"

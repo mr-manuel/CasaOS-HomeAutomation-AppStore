@@ -1,0 +1,110 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: influxdb-v3
+services:
+  # One-shot helper that prepares /DATA/AppData/influxdb-v3 on first start:
+  #   - creates the folders and hands them to the influxdb3 user (UID 1500)
+  #     that both InfluxDB 3 and Explorer run as
+  #   - generates an admin token in config/admin-token.json, which the server
+  #     imports on its first start
+  #   - writes explorer/config/config.json, so Explorer is already connected
+  #     to the database with that token
+  # Existing files are never overwritten.
+  #
+  # Shell values only use the $$(...) form: CasaOS/ZimaOS interpolate the
+  # compose file twice, which empties plain $$VAR references but leaves
+  # $$(...) alone.
+  influxdb-v3-init:
+    container_name: influxdb-v3-init
+    image: influxdb:3-core
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 077
+        cd /appdata
+        mkdir -p config data/data data/plugins explorer/db explorer/config
+        if [ ! -s config/admin-token.json ]; then
+          echo "Generating admin token in config/admin-token.json"
+          printf 'apiv3_%s' "$$(head -c 48 /dev/urandom | od -An -tx1 | tr -d ' \n')" > config/.new-token
+          printf '{\n  "token": "%s",\n  "name": "_admin",\n  "description": "Admin token created on first start"\n}\n' \
+            "$$(cat config/.new-token)" > config/admin-token.json
+          rm -f config/.new-token
+        fi
+        if [ ! -s explorer/config/config.json ]; then
+          echo "Connecting Explorer to the database in explorer/config/config.json"
+          printf '{\n  "DEFAULT_INFLUX_SERVER": "http://influxdb-v3:8181",\n  "DEFAULT_API_TOKEN": "%s",\n  "DEFAULT_SERVER_NAME": "InfluxDB 3 Core"\n}\n' \
+            "$$(sed -n 's/.*"token": *"\([^"]*\)".*/\1/p' config/admin-token.json)" > explorer/config/config.json
+        fi
+        chown 1500:1500 config config/admin-token.json data data/data data/plugins explorer explorer/db explorer/config explorer/config/config.json
+        chmod 600 config/admin-token.json explorer/config/config.json
+    network_mode: none
+    restart: on-failure
+    user: "0:0"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3
+        target: /appdata
+  influxdb-v3:
+    container_name: influxdb-v3
+    image: influxdb:3-core
+    command:
+      - influxdb3
+      - serve
+      - --node-id=node0
+      - --object-store=file
+      - --data-dir=/var/lib/influxdb3/data
+      - --plugin-dir=/var/lib/influxdb3/plugins
+      - --admin-token-file=/etc/influxdb3/admin-token.json
+      - --disable-authz=health,ping
+    depends_on:
+      influxdb-v3-init:
+        condition: service_completed_successfully
+    ports:
+      - target: 8181
+        published: "8181"
+        protocol: tcp
+    restart: unless-stopped
+    healthcheck:
+      test: curl --fail -s http://localhost:8181/health || exit 1
+      interval: 60s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/config
+        target: /etc/influxdb3
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/data
+        target: /var/lib/influxdb3
+  influxdb-v3-explorer:
+    container_name: influxdb-v3-explorer
+    image: influxdata/influxdb3-ui:latest
+    command: ["--mode=admin"]
+    depends_on:
+      influxdb-v3-init:
+        condition: service_completed_successfully
+      influxdb-v3:
+        condition: service_started
+    ports:
+      - target: 8080
+        published: "8094"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/explorer/db
+        target: /db
+      - type: bind
+        source: /DATA/AppData/influxdb-v3/explorer/config
+        target: /app-root/config
+        read_only: true
+x-casaos:
+  id: io.github.mr-manuel.influxdb-v3
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.influxdb-v3/assets/icon.png
+  index: /
+  main: influxdb-v3-explorer
+  port_map: "8094"
+  title:
+    en_US: InfluxDB v3
+  version: "3.12.3"

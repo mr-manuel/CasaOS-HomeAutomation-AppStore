@@ -1,0 +1,35 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: dockhand
+services:
+  dockhand:
+    container_name: dockhand
+    image: fnsys/dockhand:v1.0.61
+    environment:
+      # The data folder is mounted at the same path as on the host, so stacks
+      # with relative bind mounts (e.g. ./config.yml) resolve correctly.
+      DATA_DIR: /DATA/AppData/dockhand
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/dockhand
+        target: /DATA/AppData/dockhand
+x-casaos:
+  id: io.github.mr-manuel.dockhand
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.dockhand/assets/icon.png
+  index: /
+  main: dockhand
+  port_map: "3000"
+  title:
+    en_US: Dockhand
+  version: "1.0.61"

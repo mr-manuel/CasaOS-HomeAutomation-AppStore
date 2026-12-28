@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "NodeDR Infotech Private Limited",
+  "developer": "Raktim94",
+  "category": "Finance",
+  "tagline": "Self-hosted invoicing, quotes and payments with an API and MCP server",
+  "description": "Mavri is a free, open-source invoicing app that runs on your own\nhardware. Create invoices and quotes, track payments, customize PDFs, and\nlet other systems create invoices through an API key authenticated REST API\n(`/api/v1`), e-commerce webhooks, or the bundled MCP server.\n\nOpen it at `http://<your-server>:8473`.\n",
+  "screenshot_link": [
+    "/apps/com.nodedr.invoice/assets/screenshot-1.webp",
+    "/apps/com.nodedr.invoice/assets/screenshot-2.webp",
+    "/apps/com.nodedr.invoice/assets/screenshot-3.webp"
+  ],
+  "tips": {
+    "before_install": "Your data persists at `/DATA/AppData/nodedr-invoice/data`.\nOn first launch you create the owner account, then set the public\naddress under Automation so links in emails and client pages work.\n"
+  },
+  "website": "https://www.nodedr.com",
+  "repo": "https://github.com/Raktim94/mavri",
+  "support": "https://github.com/Raktim94/mavri/issues",
+  "title": "Mavri",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "com.nodedr.invoice",
+  "version": "2.5.0",
+  "categories": [
+    "finance"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 77411323,
+    "arm64": 77008761
+  }
+}

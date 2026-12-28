@@ -1,0 +1,103 @@
+name: nodedr-restaurant-pos
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nodedr-restaurant-pos-postgres
+    hostname: nodedr-restaurant-pos-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nodedr
+      POSTGRES_PASSWORD: "please-change-this-password"
+      POSTGRES_DB: nodedr_restaurant
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodedr"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - nodedr-restaurant-pos
+
+  backend:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-backend:1.45.0
+    container_name: nodedr-restaurant-pos-backend
+    hostname: nodedr-restaurant-pos-backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "postgresql://nodedr:please-change-this-password@nodedr-restaurant-pos-postgres:5432/nodedr_restaurant"
+      # No JWT_SECRET here on purpose — the app generates a real random one
+      # itself on first boot and persists it to the /data/state volume
+      # below (see apps/backend/src/main.ts's resolveJwtSecret()). A
+      # hardcoded placeholder here would either be a real security hole
+      # (most CasaOS installers never change it) or, since a later backend
+      # update made the app refuse to boot with a known placeholder value,
+      # a broken install out of the box — this way nobody ever has to
+      # touch it and it still works correctly.
+      JWT_EXPIRES_IN: "12h"
+      PORT: "4000"
+      CORS_ORIGIN: "http://localhost:1995"
+      COOKIE_SECURE: "false"
+      UPLOADS_DIR: "/data/uploads"
+      # Spain VERI*FACTU producer identifier (see docs/verifactu.md). Only needed for Spanish installs.
+      VERIFACTU_PRODUCER_ID: ""
+      # Set to a long random key to make this server the sync hub for Windows
+      # PCs (Settings > Server Sync). Empty = sync server off.
+      SYNC_API_KEY: ""
+      # In-app "Update now" button (Settings > Updates) -> the updater below.
+      UPDATER_URL: "http://nodedr-restaurant-pos-updater:8080"
+      UPDATER_TOKEN: "nodedr-restaurant-updater"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/uploads
+        target: /data/uploads
+      - type: bind
+        source: /DATA/AppData/$AppID/state
+        target: /data/state
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - nodedr-restaurant-pos
+  web:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-web:1.45.0
+    container_name: nodedr-restaurant-pos-web
+    hostname: nodedr-restaurant-pos-web
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "1995"
+        protocol: tcp
+    depends_on:
+      - backend
+    networks:
+      - nodedr-restaurant-pos
+  updater:
+    image: ghcr.io/raktim94/nodedr-restaurant-pos-updater:1.45.0
+    container_name: nodedr-restaurant-pos-updater
+    hostname: nodedr-restaurant-pos-updater
+    restart: unless-stopped
+    environment:
+      UPDATER_TOKEN: "nodedr-restaurant-updater"
+      TARGET_CONTAINERS: "nodedr-restaurant-pos-backend,nodedr-restaurant-pos-web"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - nodedr-restaurant-pos
+networks:
+  nodedr-restaurant-pos:
+    driver: bridge
+
+x-casaos:
+  id: com.nodedr.orderrestro
+  main: web
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/com.nodedr.orderrestro/assets/icon.png
+  title:
+    en_US: Nodedr OrderRestro
+  index: /
+  scheme: http
+  port_map: "1995"
+  version: "1.45.0"

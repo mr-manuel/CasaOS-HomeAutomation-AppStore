@@ -1,0 +1,34 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "mr-manuel",
+  "category": "Home",
+  "description": "Use of a Google Coral Accelerator is optional, but highly recommended. The Coral will outperform even the best CPUs and can process 100+ FPS with very little overhead.\n\n* Tight integration with Home Assistant via a custom component\n* Designed to minimize resource use and maximize performance by only looking for objects when and where it is necessary\n* Leverages multiprocessing heavily with an emphasis on realtime over processing every frame\n* Uses a very low overhead motion detection to determine where to run object detection\n* Object detection with TensorFlow runs in separate processes for maximum FPS\n* Communicates over MQTT for easy integration into other systems\n* Records video with retention settings based on detected objects\n* 24/7 recording\n* Re-streaming via RTSP to reduce the number of connections to your camera\n* WebRTC & MSE support for low-latency live view\n\nVisit [Frigate](https://frigate.video/) for more details. Check the [documentation](https://docs.frigate.video/) for further settings.\n",
+  "developer": "Blake Blackshear",
+  "project_url": "https://github.com/mr-manuel/CasaOS-HomeAutomation-AppStore",
+  "screenshot_link": [
+    "/apps/io.github.mr-manuel.frigate/assets/screenshot-1.webp",
+    "/apps/io.github.mr-manuel.frigate/assets/screenshot-2.webp",
+    "/apps/io.github.mr-manuel.frigate/assets/screenshot-3.webp",
+    "/apps/io.github.mr-manuel.frigate/assets/screenshot-4.webp"
+  ],
+  "tagline": "A complete and local NVR designed for Home Assistant with AI object detection. Uses OpenCV and Tensorflow to perform realtime object detection locally for IP cameras.\n",
+  "thumbnail": "/apps/io.github.mr-manuel.frigate/assets/icon.webp",
+  "tips": {
+    "before_install": "Frigate will use ports `5000/tcp`, `8554/tcp`, `8555/tcp` and `8555/udp`. After installing further setup is needed.\n\n[Website](https://frigate.video) &bull; [Documentation](https://docs.frigate.video/guides/getting_started)\n"
+  },
+  "title": "Frigate NVR",
+  "base_url": "https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages",
+  "id": "io.github.mr-manuel.frigate",
+  "version": "0.18.4",
+  "categories": [
+    "home"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 2146432883,
+    "arm64": 1543096784
+  }
+}

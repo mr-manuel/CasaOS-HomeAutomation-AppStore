@@ -1,0 +1,54 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: magicmirror
+services:
+  magicmirror:
+    container_name: magicmirror
+    image: karsten13/magicmirror:debian-server-v2.38.0
+    # Runs as root so the container can write to the bind mounts that
+    # CasaOS/Docker create as root on first start.
+    user: "0:0"
+    # On first start create config.js from the sample and make it reachable
+    # from the LAN (the upstream sample only listens on localhost), then hand
+    # over to the image's own entrypoint.
+    entrypoint: ["/usr/bin/tini", "--", "sh", "-c"]
+    command:
+      - |
+        if [ ! -f /opt/magic_mirror/config/config.js ]; then
+          echo "No config.js found. Creating one from the sample..."
+          mkdir -p /opt/magic_mirror/config
+          cp /opt/magic_mirror/__config/config.js.sample /opt/magic_mirror/config/config.js
+          sed -i \
+            -e 's|address: "localhost"|address: "0.0.0.0"|' \
+            -e 's|ipWhitelist: \[[^]]*\]|ipWhitelist: []|' \
+            /opt/magic_mirror/config/config.js
+        fi
+        exec ./entrypoint.sh
+    environment:
+      MM_SCENARIO: server
+      MM_SHOW_CURSOR: "true"
+      TZ: Europe/Berlin
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8085"
+        protocol: tcp
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/magicmirror/config
+        target: /opt/magic_mirror/config
+      - type: bind
+        source: /DATA/AppData/magicmirror/modules
+        target: /opt/magic_mirror/modules
+x-casaos:
+  id: io.github.mr-manuel.magicmirror
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.magicmirror/assets/icon.png
+  index: /
+  main: magicmirror
+  port_map: "8085"
+  title:
+    en_US: MagicMirror²
+  version: "2.38.0"

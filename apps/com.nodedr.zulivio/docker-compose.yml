@@ -1,0 +1,92 @@
+name: zulivio
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zulivio-postgres
+    hostname: zulivio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nodedr
+      POSTGRES_PASSWORD: "please-change-this-password"
+      POSTGRES_DB: zulivio
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/postgres
+        target: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nodedr -d zulivio"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - zulivio
+
+  backend:
+    image: ghcr.io/raktim94/zulivio-backend:1.12.1
+    container_name: zulivio-backend
+    hostname: zulivio-backend
+    restart: unless-stopped
+    # CasaOS has no clean way to run a one-shot init container before the
+    # main app, so migrations run inline here on every start instead of the
+    # separate `migrate` service used by the plain `compose.yaml` — Prisma
+    # migrate deploy is idempotent, so this is safe on restarts.
+    command: ["sh", "-c", "npx prisma migrate deploy && node dist/src/main.js"]
+    environment:
+      DATABASE_URL: "postgresql://nodedr:please-change-this-password@zulivio-postgres:5432/zulivio"
+      PORT: "4100"
+      NODE_ENV: "production"
+      CORS_ORIGIN: "http://localhost:2996"
+      COOKIE_SECURE: "false"
+      UPLOADS_DIR: "/data/uploads"
+      BOOTSTRAP_DISABLED: "false"
+      GOOGLE_SHEETS_CLIENT_EMAIL: ""
+      GOOGLE_SHEETS_PRIVATE_KEY: ""
+      FIELD_ENCRYPTION_KEY: ""
+      FIELD_ENCRYPTION_KEY_PATH: "/data/secrets/field-encryption.key"
+      S3_BACKUP_ENDPOINT: ""
+      S3_BACKUP_BUCKET: ""
+      S3_BACKUP_ACCESS_KEY_ID: ""
+      S3_BACKUP_SECRET_ACCESS_KEY: ""
+      S3_BACKUP_REGION: "auto"
+      S3_BACKUP_INTERVAL_DAYS: "3"
+      S3_BACKUP_RETAIN_COUNT: "2"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/$AppID/uploads
+        target: /data/uploads
+      - type: bind
+        source: /DATA/AppData/$AppID/secrets
+        target: /data/secrets
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - zulivio
+  web:
+    image: ghcr.io/raktim94/zulivio-web:1.12.1
+    container_name: zulivio-web
+    hostname: zulivio-web
+    restart: unless-stopped
+    ports:
+      - target: 3000
+        published: "2996"
+        protocol: tcp
+    depends_on:
+      - backend
+    networks:
+      - zulivio
+networks:
+  zulivio:
+    driver: bridge
+
+x-casaos:
+  id: com.nodedr.zulivio
+  main: web
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/com.nodedr.zulivio/assets/icon.png
+  title:
+    en_US: Zulivio
+  index: /
+  scheme: http
+  port_map: "2996"
+  version: "1.12.1"

@@ -1,0 +1,34 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: zigbee2mqtt
+services:
+  zigbee2mqtt:
+    container_name: zigbee2mqtt
+    image: koenkk/zigbee2mqtt:latest@sha256:e1e52494f785995dcfb71ee34c0acbc01e0e99c566f4d5b7e17f84bc9d8f7ead
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 8080
+        published: "8080"
+        protocol: tcp
+    restart: unless-stopped
+    devices:
+     # Make sure this matched your adapter location, use "lsusb" to find it.
+      - /dev/bus/usb:/dev/bus/usb  # passes the zigbee usb adapter, check compatibility here https://www.zigbee2mqtt.io/guide/adapters/
+    volumes:
+      - type: bind
+        source: /DATA/AppData/zigbee2mqtt/data
+        target: /app/data
+      - type: bind
+        source: /run/udev
+        target: /run/udev:ro
+x-casaos:
+  id: io.github.mr-manuel.zigbee2mqtt
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.zigbee2mqtt/assets/icon.png
+  index: /
+  main: zigbee2mqtt
+  port_map: "8080"
+  title:
+    en_US: Zigbee2MQTT
+  version: "2.14.4"

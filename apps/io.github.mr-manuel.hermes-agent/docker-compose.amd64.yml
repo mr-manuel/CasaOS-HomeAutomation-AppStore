@@ -1,0 +1,92 @@
+# https://github.com/IceWhaleTech/CasaOS-AppStore/blob/main/CONTRIBUTING.md
+
+name: hermes-agent
+services:
+  # One-shot helper that prepares /opt/data on first start, because the
+  # Webapp has to be enabled in config.yaml and needs a sign-in provider
+  # before it listens on the LAN:
+  #   - seeds config.yaml from the image's example and enables the Webapp
+  #     on 0.0.0.0:9120 (only if no top-level "webapp:" key exists)
+  #   - adds a username/password sign-in (user "admin", random password)
+  #     to .env (only if none is configured yet)
+  # Existing settings are never overwritten. The gateway's own startup hook
+  # hands both files to the unprivileged hermes user afterwards.
+  #
+  # Shell values only use the $$(...) form: CasaOS/ZimaOS interpolate the
+  # compose file twice, which empties plain $$VAR references but leaves
+  # $$(...) alone.
+  hermes-agent-init:
+    container_name: hermes-agent-init
+    image: nousresearch/hermes-agent:v1.0.4@sha256:84b5589e6e1127305f2843b2568a4b27506d9ceb94a1aa89e78c1cda9cfb5118
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        set -e
+        umask 077
+        cd /opt/data
+        if [ ! -f config.yaml ]; then
+          if [ -f /opt/hermes/cli-config.yaml.example ]; then
+            cp /opt/hermes/cli-config.yaml.example config.yaml
+          else
+            : > config.yaml
+          fi
+        fi
+        if ! grep -q '^webapp:' config.yaml; then
+          echo "Enabling the Webapp on 0.0.0.0:9120 in config.yaml"
+          printf '\nwebapp:\n  enabled: true\n  host: 0.0.0.0\n  port: 9120\n' >> config.yaml
+        fi
+        if [ ! -f .env ] && [ -f /opt/hermes/.env.example ]; then
+          cp /opt/hermes/.env.example .env
+        fi
+        touch .env
+        # Drop blank sign-in lines (e.g. from the .env template) so they
+        # cannot shadow the generated values.
+        grep -v -x -E 'HERMES_DASHBOARD_BASIC_AUTH_(USERNAME|PASSWORD|PASSWORD_HASH|SECRET)=' .env > .env.tmp || true
+        cat .env.tmp > .env
+        rm -f .env.tmp
+        if ! grep -q -E '^HERMES_DASHBOARD_BASIC_AUTH_(PASSWORD|PASSWORD_HASH)=.' .env; then
+          echo "Generating Webapp sign-in (user admin) in .env"
+          printf '\nHERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin\nHERMES_DASHBOARD_BASIC_AUTH_PASSWORD=%s\nHERMES_DASHBOARD_BASIC_AUTH_SECRET=%s\n' \
+            "$$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')" \
+            "$$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')" >> .env
+        fi
+    network_mode: none
+    restart: on-failure
+    user: "0:0"
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hermes-agent/data
+        target: /opt/data
+  hermes-agent:
+    container_name: hermes-agent
+    image: nousresearch/hermes-agent:v1.0.4@sha256:84b5589e6e1127305f2843b2568a4b27506d9ceb94a1aa89e78c1cda9cfb5118
+    command: ["gateway", "run"]
+    depends_on:
+      hermes-agent-init:
+        condition: service_completed_successfully
+    environment:
+      HERMES_UID: "10000"
+      HERMES_GID: "10000"
+    labels:
+      traefik.enable: false
+    network_mode: bridge
+    ports:
+      - target: 9120
+        published: "9120"
+        protocol: tcp
+    restart: unless-stopped
+    # Browser tools (Playwright) need shared memory.
+    shm_size: 1gb
+    volumes:
+      - type: bind
+        source: /DATA/AppData/hermes-agent/data
+        target: /opt/data
+x-casaos:
+  id: io.github.mr-manuel.hermes-agent
+  icon: https://cdn.jsdelivr.net/gh/mr-manuel/CasaOS-HomeAutomation-AppStore@gh-pages/apps/io.github.mr-manuel.hermes-agent/assets/icon.png
+  index: /
+  main: hermes-agent
+  port_map: "9120"
+  title:
+    en_US: Hermes Agent
+  version: "1.0.4"
